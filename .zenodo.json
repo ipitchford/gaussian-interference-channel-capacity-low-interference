@@ -1,0 +1,180 @@
+{
+ "title": "Capacity of real Gaussian interference channels at low interference, an exact Z-channel corner slope, and a high-power symmetric sum capacity",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> Capacity of real Gaussian interference channels at low interference, an exact Z-channel corner slope, and a high-power symmetric sum capacity.</p><p><strong>Context.</strong> Two transmitter–receiver pairs that share a frequency band form an interference channel: each receiver hears its own transmitter plus a weakened copy of the other. For the Gaussian version the capacity region, the set of rate pairs that can be sent reliably, has been open for more than forty years outside a few special regimes. This paper determines exact parts of it for the real two-user channel with unit noise and weak cross-links, by proving matching converses for every block code on explicit parameter sets. The achievable rates themselves are known Gaussian Han–Kobayashi rates.</p><p><strong>Results.</strong> (1) Theorem 1: the whole capacity region on six explicit parameter rows in which the received interference c = max(aQ, bp) is a small fraction of the noise: c ≤ 1/20 when both direct signal-to-noise ratios are at least 3 + 10c, rising to c ≤ 1/5 when both are at least 150. The boundary is formed by two Gaussian superposition curves in which only one user splits its message. (2) Theorem 2: the capacity region of the one-sided (Z) channel on an explicit set where the received interference can be large provided the interfered user is correspondingly strong; this proves a restricted case of Conjecture 1 of Nair and Zhao (ISIT 2026). Corollary 3: the exact slope of the boundary at Costa&#x27;s corner point, w(0) = 1 + (1 − a)(1 + p)/(ap), for every interferer power whenever p ≥ max{1/(1 − a), 1 + √(1 − a) + 1/√(1 − a)}. (3) Theorem 4: for the symmetric channel with cross gain 0 &lt; g ≤ 1/23, a sum-rate upper bound C((1 + g)P) + ½ log2((1 + g)²/(4g)) valid at every power, attained exactly once P ≥ P0 = (1 − g³)/(g³(1 + g)). Theorem 5: a necessary power bound for attainment that agrees with P0 to leading order as g → 0, and the exact attainment set within Gaussian Han–Kobayashi coding. (4) Corollary 6: the sum bound for unequal powers, within an explicit gap.</p><p><strong>Related work.</strong> The rates are Gaussian Han–Kobayashi rates (Han and Kobayashi; Motahari and Khandani; Mehanna, Marcos and Jindal; Nam); what is new is the matching converse on the stated sets. Closest work: the noisy-interference sum capacity (Shang, Kramer and Chen; Motahari and Khandani; Annapureddy and Veeravalli); the corner points of Polyanskiy and Wu; supports at the all-private point (Beigi, Liu, Nair and Yazdanpanah; theses of Liu and Ng); the Z-channel work of Costa, Gohari, Nair, Ng and Zhao; Nam&#x27;s finite-power sum bound. The paper also cites public research notes in G. Mergen&#x27;s Agentic Information Theory repository (research notes, not peer reviewed); the converses do not depend on them. No priority claim is made; the literature comparison rests on searches of limited scope to 12 December 2026.</p><p><strong>Scope and assurance.</strong> All results are sufficient conditions on explicit parameter sets; none of the conditions is claimed to be necessary. Not claimed: the general weak-interference capacity region, Gaussian optimality in general, the full Nair–Zhao conjecture, the exact set of powers between the necessary bound and P0 at which the sum bound is attained, and any statement about the complex-valued channel. The practical gain over time sharing is small (at most about 0.06 bit on the last row of Theorem 1); the interest is that the boundary is now known exactly. AI-assisted; internally checked; not peer reviewed; not formalised in a proof assistant. The proofs were re-derived step by step in internal AI-assisted review, and several analytic regularity steps (limits and smoothing arguments) are written in compressed form. Finite rational certificates were recomputed independently in exact arithmetic, and numerical counterexample searches (evidence only, not shipped) found no violation. At release the frozen package was replayed once from a fresh extraction: every regenerated data file, log and figure was byte-identical to the shipped copy, the independent checker passed with Python assertions disabled, and deliberately altered copies of a parameter row and of a certificate table were rejected.</p><p><strong>Author and licences.</strong> Author: Anonymous. Text (manuscript, README, AI_INDEX): CC0-1.0. Code, and the generated data, logs and figures: MIT, as stated in the package LICENSE file. Cited works are referenced, not redistributed.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-12",
+ "keywords": [
+  "Gaussian interference channel",
+  "capacity region",
+  "Han–Kobayashi",
+  "Z channel",
+  "Costa corner point",
+  "sum capacity",
+  "entropy power",
+  "Fisher information",
+  "information theory"
+ ],
+ "notes": "Text CC0-1.0; code and generated data, logs and figures MIT (see LICENSE and LICENSE-MIT).",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/gaussian-interference-channel-capacity-low-interference/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/gaussian-interference-channel-capacity-low-interference/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1109/TIT.2009.2021380",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/ISIT.2016.7541689",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/TIT.1985.1057085",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/ITA.2011.5743565",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/ISIT54713.2023.10206730",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/ITA.2016.7888136",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/ITA.2017.8023447",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.3390/e26110898",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/TIT.2016.2553098",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/TIT.2008.2006447",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/TIT.2021.3128136",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/ISIT45174.2021.9518133",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/TIT.1981.1056307",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.48550/arXiv.2011.12981",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.48550/arXiv.2501.14941",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/TIT.2004.825249",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.48550/arXiv.2209.00163",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/ALLERTON.2010.5707060",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/TIT.2008.2009807",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/TIT.2018.2837914",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/ISIT.2015.7282889",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/ISIT63088.2025.11195382",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/ISIT62367.2026.11653979",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/TIT.2017.2696964",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/TIT.2016.2562630",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/TIT.1981.1056416",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/TIT.2008.2009793",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.48550/arXiv.1509.02200",
+   "relation": "references",
+   "scheme": "doi"
+  }
+ ],
+ "doi": "10.5281/zenodo.25135672"
+}

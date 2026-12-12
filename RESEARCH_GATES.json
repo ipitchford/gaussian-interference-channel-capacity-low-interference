@@ -1,0 +1,220 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 12 December 2026 for 0.1.0-candidate from the internal domain review of 12 December 2026 (dated searches and sources read) and Section 1.4 of the paper. The Evidence Press catalogue (https://evidencepress.org/feed.json, 386 items, fetched 12 December 2026) holds no release on interference channels. It records scrutiny performed, not historical priority.",
+ "contributionMap": [
+  {
+   "claim": "Theorem 1: the whole capacity region of the real weak two-sided Gaussian interference channel on six explicit rows of (min power, max received interference)",
+   "unit": "statement",
+   "paperLocation": "Theorem 1 and Table 1, Section 1.3; proof Sections 3-5",
+   "searches": [
+    {
+     "date": "2026-12-12",
+     "corpus": "arXiv API listings, newest first, through December 2026; internal domain review of the draft, 12 December 2026 (private input, not shipped)",
+     "query": "\"Gaussian interference channel\", \"Z-interference\", \"Han-Kobayashi\""
+    },
+    {
+     "date": "2026-12-12",
+     "corpus": "Crossref bibliographic search and ISIT 2026 records; author PDFs of the CUHK group; internal domain review of the draft, 12 December 2026 (private input, not shipped)",
+     "query": "every cited reference; weighted-sum capacity at the treat-interference-as-noise point; corner slopes at the Costa-Polyanskiy-Wu corner; Gaussian Z-channel Han-Kobayashi region and Nair-Zhao Conjecture 1"
+    }
+   ],
+   "closestPriorWork": "noisy-interference sum capacity (Shang-Kramer-Chen 2009; Motahari-Khandani 2009; Annapureddy-Veeravalli 2009); supports at the all-private point over an interval of weights (Beigi, Liu, Nair and Yazdanpanah 2016, Theorem 1; Liu 2016 thesis; Ng 2021 thesis, Theorem 3.4); corner points (Polyanskiy-Wu 2016)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "the rates are known Gaussian Han-Kobayashi rates; the new part is the converse at every intermediate split; the paper says \"we are not aware of an earlier determination ... but the search was bounded\"; no priority claim"
+  },
+  {
+   "claim": "Theorem 2: Gaussian Z-channel capacity region on the explicit set (5), a restricted case of Nair-Zhao Conjecture 1",
+   "unit": "statement",
+   "paperLocation": "Theorem 2, Section 1.3; proof Section 6",
+   "searches": [
+    {
+     "date": "2026-12-12",
+     "corpus": "arXiv API listings, newest first, through December 2026; internal domain review of the draft, 12 December 2026 (private input, not shipped)",
+     "query": "\"Gaussian interference channel\", \"Z-interference\", \"Han-Kobayashi\""
+    },
+    {
+     "date": "2026-12-12",
+     "corpus": "Crossref bibliographic search and ISIT 2026 records; author PDFs of the CUHK group; internal domain review of the draft, 12 December 2026 (private input, not shipped)",
+     "query": "every cited reference; weighted-sum capacity at the treat-interference-as-noise point; corner slopes at the Costa-Polyanskiy-Wu corner; Gaussian Z-channel Han-Kobayashi region and Nair-Zhao Conjecture 1"
+    }
+   ],
+   "closestPriorWork": "Nair and Zhao ISIT 2026 (Conjecture 1; Theorem 4 on a disjoint region); Nair and Zhao ISIT 2025 Theorem 3 (pure superposition of the Gaussian HK region); Costa, Gohari, Nair and Ng 2023",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "the achievability side is known; the operational converse on this set is new to the sources inspected; no priority claim"
+  },
+  {
+   "claim": "Corollary 3: exact slope w(0) = 1+(1-a)(1+p)/(ap) at the Costa corner for every interferer power under (7)",
+   "unit": "statement",
+   "paperLocation": "Corollary 3; Sections 5.2 and 6.2",
+   "searches": [
+    {
+     "date": "2026-12-12",
+     "corpus": "Crossref bibliographic search and ISIT 2026 records; author PDFs of the CUHK group; internal domain review of the draft, 12 December 2026 (private input, not shipped)",
+     "query": "every cited reference; weighted-sum capacity at the treat-interference-as-noise point; corner slopes at the Costa-Polyanskiy-Wu corner; Gaussian Z-channel Han-Kobayashi region and Nair-Zhao Conjecture 1"
+    }
+   ],
+   "closestPriorWork": "one-sided bounds: Gohari-Nair 2022 Theorem 4, Gohari-Nair-Ng 2021 Proposition 1 (operational weights above 1+s); Costa-Nair 2016 Theorem 1 (Gaussian threshold equal to 1+s for p >= 4); Liu 2022 Theorem 8 (conditional route)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the Gaussian value of the slope is known; the operational equality on the stated set is the contribution; no priority claim"
+  },
+  {
+   "claim": "Theorems 4 and 5 and Corollary 6: symmetric sum-rate bound for 0 < g <= 1/23 at every power, exact attainment for P >= P0, necessary power bound with g^3 P_hit -> 1, unequal-power extension",
+   "unit": "statement",
+   "paperLocation": "Theorems 4-5 and Corollary 6, Section 1.3; proofs Sections 7, 7.1 and 8",
+   "searches": [
+    {
+     "date": "2026-12-12",
+     "corpus": "arXiv, ar5iv full text and public GitHub notes; internal domain review of the draft, 12 December 2026 (private input, not shipped)",
+     "query": "symmetric sum capacity at finite power (Nam 2017 Theorems 6 and 8; Mehanna, Marcos and Jindal 2010); full-solution claims (Khandani series; Vaezi-Poor, withdrawn); G. Mergen, Agentic Information Theory repository, attempts/gaussian-interference-channel/"
+    }
+   ],
+   "closestPriorWork": "Nam 2017 Theorem 6 (finite-power bound with a strictly positive excess) and Theorem 8 (within 0.1 bit); Mehanna, Marcos and Jindal 2010 (the high-power split); G. Mergen, Agentic Information Theory notes (Gaussian-coding optimisation and the vector inequality posed on a smaller range)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the bound is new to the sources inspected and its exact attainment is new; the public research notes posed the inequality and the product calculation of Section 8 follows their note of 3 December 2026; no priority claim"
+  },
+  {
+   "claim": "Method: converses from comparing joint noisy observations of the two input vectors with separate observations, using convexity of entropy along Gaussian smoothing measured in precision (Lemmas 1-3; Theorems 7, 9, 10)",
+   "unit": "method",
+   "paperLocation": "Sections 3, 4, 6 and 7",
+   "searches": [
+    {
+     "date": "2026-12-12",
+     "corpus": "arXiv and Crossref; internal domain review of the draft, 12 December 2026 (private input, not shipped)",
+     "query": "entropy-power and Fisher-information converses for interference channels; convexity of entropy along Gaussian smoothing; comparison of joint and separate noisy observations; extremal inequalities with moving Gaussian optimum"
+    },
+    {
+     "date": "2026-12-12",
+     "corpus": "Crossref bibliographic search and ISIT 2026 records; author PDFs of the CUHK group; internal domain review of the draft, 12 December 2026 (private input, not shipped)",
+     "query": "every cited reference; weighted-sum capacity at the treat-interference-as-noise point; corner slopes at the Costa-Polyanskiy-Wu corner; Gaussian Z-channel Han-Kobayashi region and Nair-Zhao Conjecture 1"
+    }
+   ],
+   "closestPriorWork": "entropy tests of Beigi et al. 2016 Section IV and Liu 2022 Section IX; Polyanskiy-Wu 2016 Wasserstein continuity; auxiliary-receiver outer bounds (Gohari-Nair 2022)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "related entropy tests are credited in Section 1.4; no priority claim"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "C. Nair and J. Zhao, On the local optimality of Gaussian distributions for the Han-Kobayashi inner bound for the Gaussian Z-interference channel, ISIT 2026",
+   "usedFor": "Conjecture 1 and the disjointness of Theorem 4 from set (5)",
+   "readWhat": "author PDF, Sections I-IV",
+   "evidenceLocator": "https://doi.org/10.1109/ISIT62367.2026.11653979",
+   "date": "2026-12-12"
+  },
+  {
+   "citation": "S. Beigi, S. Liu, C. Nair and M. Yazdanpanah, Some results on the scalar Gaussian interference channel, ISIT 2016",
+   "usedFor": "prior supports at the all-private point; entropy test",
+   "readWhat": "author PDF, Theorem 1 and Section IV",
+   "evidenceLocator": "https://doi.org/10.1109/ISIT.2016.7541689",
+   "date": "2026-12-12"
+  },
+  {
+   "citation": "A. Gohari, C. Nair and J. Zhao, A new outer bound for the discrete memoryless two-user interference channel, ITA 2026",
+   "usedFor": "status of the corner slopes and slope discontinuities",
+   "readWhat": "author PDF, Section III.C",
+   "evidenceLocator": "https://chandra.ie.cuhk.edu.hk/pub/papers/IC/INT-OB-ITA-26.pdf",
+   "date": "2026-12-12"
+  },
+  {
+   "citation": "W. H. (D.) Ng, On Gaussian extremizers for the capacity region of the Gaussian interference channel, PhD thesis, CUHK 2021",
+   "usedFor": "asymmetric supports at the all-private point",
+   "readWhat": "Theorem 3.4 and its chapter",
+   "evidenceLocator": "CUHK thesis (cited in the paper)",
+   "date": "2026-12-12"
+  },
+  {
+   "citation": "J. Nam, On the high-SNR capacity of the Gaussian interference channel and new capacity bounds, IEEE Trans. Inf. Theory 63(8), 2017",
+   "usedFor": "comparison of the sum bound (8) with Theorems 6 and 8",
+   "readWhat": "full text (ar5iv)",
+   "evidenceLocator": "https://doi.org/10.1109/TIT.2017.2696964",
+   "date": "2026-12-12"
+  },
+  {
+   "citation": "G. Mergen, Agentic Information Theory (public research notes on GitHub), attempts/gaussian-interference-channel/, notes dated 3, 6 and 8 December 2026",
+   "usedFor": "credit for the Gaussian-coding optimisation and the posed inequality; product calculation of Section 8",
+   "readWhat": "the three notes",
+   "evidenceLocator": "https://github.com/gokhanmergen/agentic-information-theory",
+   "date": "2026-12-12"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "All results are sufficient conditions on explicit parameter sets; necessity of the conditions is not claimed",
+   "closingQuestion": "Are the rows of Table 1, test (5) and the bound g <= 1/23 sharp for the method or for capacity?",
+   "triedOrSearched": "Section 9 shows the method fails at a = b = 1/2, P = 8 and that (30) fails for 16g > (1+g)^4; Remark 2 records the obstruction as a limit of the method, not a counterexample",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "stated in the abstract, Section 1.4 and Section 9"
+  },
+  {
+   "limitation": "The general weak-interference capacity region and the full Nair-Zhao conjecture remain open",
+   "closingQuestion": "Does the method extend to all weak channels?",
+   "triedOrSearched": "Section 9 scope results",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "a major open problem; not claimed"
+  },
+  {
+   "limitation": "The attainment set of the sum bound between the necessary bound (9) and P0 is not determined for arbitrary codes",
+   "closingQuestion": "Is (8) attained for some P in ((9), P0) by a non-Gaussian code?",
+   "triedOrSearched": "within Gaussian HK coding the set is exact (Theorem 5); for arbitrary codes only the necessary bound is proved",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "stated in Section 1.4"
+  },
+  {
+   "limitation": "Validity of inequality (30) on (1/23, 0.0874...] is open",
+   "closingQuestion": "Does the six-step certificate extend beyond g = 1/23?",
+   "triedOrSearched": "certificates at 1/24 and 1/23 shipped; (30) is shown to fail for 16g > (1+g)^4",
+   "estimatedCost": "days of certificate search",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "not attempted in this version"
+  },
+  {
+   "limitation": "Several analytic regularity steps (limits, Gaussian smoothing) are compressed and have internal AI-assisted checking only; nothing is formalised",
+   "closingQuestion": "Can a specialist referee confirm Lemmas 1-3 and the regularity steps?",
+   "triedOrSearched": "steps re-derived by the lead and two internal reviewers; an adversarial audit by a second AI system per headline claim; no error found",
+   "estimatedCost": "weeks of specialist reading; formalisation is a research project",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "needs external refereeing; stated on every public surface"
+  },
+  {
+   "limitation": "The entropy inequalities (Theorems 7, 9, 10) have numerical searches only as computational evidence, and those searches are not shipped",
+   "closingQuestion": "Would shipped searches add assurance?",
+   "triedOrSearched": "scalar searches (lattice, smoothed lattice, Gaussian mixtures up to ten components) found no violation; a calibration case shows they detect failure below the corner threshold",
+   "estimatedCost": "hours",
+   "decision": "OPEN",
+   "cheap": true,
+   "reasonOpen": "searches cannot probe non-product block codes, so they would not change the proof status; the proofs are analytic",
+   "whyNotClosedNow": "the searches belong to the frozen review record; packaging them would change the approved package after review, and they would add evidence, not proof"
+  },
+  {
+   "limitation": "The results concern the real channel; the complex channel with proper complex inputs is not covered",
+   "closingQuestion": "Do the arguments transfer to the complex channel?",
+   "triedOrSearched": "not attempted",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "stated in Section 1.4"
+  }
+ ],
+ "extensionScout": {
+  "by": "review lead, with the internal AI-assisted review",
+  "date": "2026-12-12",
+  "proposals": [
+   "extend the symmetric sum bound to unequal powers",
+   "push the certificate of Theorem 10 beyond g = 1/23",
+   "relate the threshold P0 to the generalised degrees of freedom picture"
+  ],
+  "actions": [
+   "the first was taken: Corollary 6 (Section 7.1), identities checked symbolically in code/gic_checks.py",
+   "the third was added as an interpretation only (Remark 1)",
+   "the second was not pursued in this version; listed as open"
+  ]
+ }
+}

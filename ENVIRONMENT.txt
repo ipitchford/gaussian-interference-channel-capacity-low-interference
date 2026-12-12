@@ -1,0 +1,16 @@
+Environment
+Checks: CPython 3.12 through uv. code/original/ needs only the standard library (exact rational and decimal arithmetic, no
+floating-point library calls); code/gic_checks.py needs sympy and mpmath (seeded random sampling, exact decisions);
+code/figures.py needs numpy and matplotlib. Single-threaded: OMP_NUM_THREADS=1.
+Paper: latexmk -pdf manuscript.tex (pdfLaTeX; the two figure PDFs beside the source).
+Not formalised: there are no Lean or other proof-assistant files in this release.
+Release replay (12 December 2026): uv 0.10.4 resolving CPython 3.12.11, sympy 1.14.0, mpmath 1.3.0, matplotlib 3.11.2,
+numpy 2.5.5, macOS on Apple silicon, one thread; every regenerated data file, log and figure byte-identical to the shipped
+copies (REPLAY_RECEIPT.md).
+CI: GitHub runner ubuntu-24.04 with uv 0.10.4 and the package versions pinned (--with sympy==1.14.0 --with mpmath==1.3.0 --with matplotlib==3.11.2 --with numpy==2.5.5). It checks SHA256SUMS, runs
+code/replay.sh, then compares the regenerated data/ and logs/ exactly with the committed files (git diff, lines beginning
+"Python 3." excluded), checks the SHA-256 of the regenerated data/region.csv and that it equals the rejoined parts, reruns
+code/gic_checks.py with python -O and compares its output with logs/gic_checks.log (Python line excluded), and checks that
+constants.py and high_certificate.py refuse to run under python -O. Regenerated figures are checked to be PDF files; their
+bytes are reported but not compared on Linux (font and backend details may differ). No timing lines are compared. Not a
+locked container.

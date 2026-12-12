@@ -1,0 +1,27 @@
+[Thm 1] Proposition 7 hypotheses checked exactly at 28590 (channel, split, orientation) points
+[Thm 1] row 1 with channel-specific epsilon: 1800 points
+[Thm 1] uniform row Pmin=4: ok=True; L0=6.6182 > 6.1467; S0=0.4902 > 0.0997
+[Thm 1] uniform row Pmin=5: ok=True; L0=6.4403 > 6.1712; S0=1.9321 > 0.1247
+[Thm 1] uniform row Pmin=7: ok=True; L0=6.2627 > 6.1449; S0=2.3858 > 0.1481
+[Thm 1] uniform row Pmin=20: ok=True; L0=6.2008 > 5.9844; S0=2.8937 > 0.1781
+[Thm 1] uniform row Pmin=150: ok=True; L0=5.9028 > 5.8583; S0=2.9266 > 0.2019
+[Thm 1] uniform row-1 tests at 2000 rational eps values in (0,1/2]
+[Thm 1] example boundary pair: (1.001530473, 0.662062147)
+[Thm 2] (22) vs direct tau grid: 3000 points at +-2% of the threshold, mismatches=0
+[Thm 2] Z example rates: (3.102063243, 2.845052825)
+[Cor 3] corner threshold (23) at a=1/100: p >= 3.0000
+[Cor 3] corner threshold (23) at a=1/2: p >= 3.1213
+[Cor 3] corner threshold (23) at a=9/10: p >= 10.0000
+[Thm 9] tail floors x1e6 at the 12 charges: [0, 4680, 6389, 3374, 4528, 4093, 4827, 4471, 2627, 3286, 3110, 1535]
+[Thm 9] equal mass 2450647937579/5666697036000; min W on (1/2,0.81] breakpoints = 0.002628
+[Thm 4] (1+g^2c)^2-(1+g(1+g)c) = c*g*(c*g**3 + g - 1)
+[Thm 5] g^3 * (6) -> 1;  g^3*P0 -> 1
+[Thm 5] at g=1/23: (6) gives P >= 6969.1, P0 = 11659.1
+[Thm 4] g=0.0434783 P=12000.0: sum=8.12931279303064137 endpoint=(4.07419624, 4.05511655)
+[Thm 4] g=0.0025 P=1.0e+10: sum=19.9369719244164224 endpoint=(11.789525, 8.14744691)
+[Ext] (1+g^2c1)(1+g^2c2)-(1+gc2+g^2c1) = c2*g*(c1*g**3 + g - 1)
+[Ext] g=0.043478 powers=(12000, 20000): outer=8.31736239 inner=8.149075418 gap=0.168287
+[Ext] g=0.043478 powers=(12000, 12100): outer=8.132306707 inner=8.129563197 gap=0.00274351
+[Ext] g=0.01 powers=(1000000, 2000000): outer=12.56100937 inner=12.31635296 gap=0.244656
+
+ALL CHECKS PASSED

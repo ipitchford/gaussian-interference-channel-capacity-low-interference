@@ -1,0 +1,878 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Cb}{\mathsf{C}}
+\newcommand{\cz}{c_0}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\hypersetup{pdftitle={Capacity of real Gaussian interference channels at low interference, an exact Z-channel corner slope, and a high-power symmetric sum capacity},pdfauthor={Anonymous}}
+
+\title{Capacity of real Gaussian interference channels at low interference, an exact Z-channel corner slope, and a high-power symmetric sum capacity}
+\author{Anonymous\quad{\small Version 0.1.0-candidate\quad DOI~\href{https://doi.org/10.5281/zenodo.25135672}{10.5281/zenodo.25135672}}}
+\date{12 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two transmitter--receiver pairs that share a frequency band form an interference channel. For the Gaussian version of this channel the capacity region, the set of rate pairs that can be sent reliably, has been an open problem for more than forty years outside a few special regimes. This paper determines exact parts of it for the real two-user channel with unit noise and weak cross-links. (i)~The whole capacity region is found on six explicit parameter domains in which the received interference is a small fraction of the noise: at most $1/20$ of the noise power when both direct signal-to-noise ratios are at least $3+10c$ (where $c\le 1/20$ is the larger received interference power), rising to $1/5$ when both are at least $150$. The boundary is formed by two Gaussian superposition curves in which only one user splits its message. (ii)~For the one-sided (Z) channel the capacity region is found on an explicit set in which the received interference can be large, provided the interfered user is strong enough; this proves a restricted case of a conjecture of Nair and Zhao. As a consequence, the exact slope of the capacity boundary at Costa's corner point is determined for every interferer power whenever $p\ge\max\{1/(1-a),\,1+\sqrt{1-a}+1/\sqrt{1-a}\}$; previously only one-sided bounds on this slope were available. (iii)~For the symmetric channel with cross gain $0<g\le 1/23$, a power-independent entropy inequality gives a new sum-rate upper bound valid at every power, and it is attained exactly once the power is at least $P_0=(1-g^3)/(g^3(1+g))$. A necessary power bound for attainment agrees with $P_0$ to leading order as $g\to0$. A short corollary extends the sum bound to unequal powers, within an explicit gap. The proofs compare joint noisy observations of the two input vectors with separate observations, using the convexity of entropy along Gaussian smoothing measured in precision. All results are sufficient conditions on explicit parameter sets; the general weak-interference capacity region remains open.
+\end{abstract}
+
+\paragraph{Status of this work.}
+The mathematics and the text were developed with substantial AI assistance and checked internally: the proofs were re-derived step by step, the finite rational certificates were recomputed independently in exact arithmetic, and numerical searches for counterexamples were run (Section~\ref{sec:checks}). The paper has not been peer reviewed. The analytic proofs are not formalised in a proof assistant. Readers should treat every claim as a preprint claim until independently checked.
+
+\paragraph{In plain terms.}
+When two nearby radio links use the same band, each receiver hears its own transmitter plus a weakened copy of the other one. Each link can either treat the other's signal as noise, or try to decode part of it and subtract it. Which strategy is best, and what rates are possible at all, is the capacity question. Han and Kobayashi gave in 1981 the best known general scheme, in which each transmitter splits its message into a \emph{public} part that both receivers decode and a \emph{private} part that only its own receiver decodes. Proving that nothing better is possible (a \emph{converse}) is the hard part, because a converse must cover every conceivable code, not only Gaussian ones. This paper proves such converses on explicit parameter sets. In those sets the best scheme is surprisingly simple: one user sends only private data, the other splits its power into one Gaussian public layer and one Gaussian private layer, and time sharing does the rest.
+
+\tableofcontents
+
+\section{The problem and the results}\label{sec:intro}
+
+\subsection{The channel}
+Consider the real memoryless Gaussian interference channel
+\begin{equation}\label{eq:channel}
+Y_1=X_1+\sqrt a\,X_2+Z_1,\qquad Y_2=\sqrt b\,X_1+X_2+Z_2 .
+\end{equation}
+The noises $Z_1,Z_2$ are independent standard normal variables, independent of the messages and across channel uses. The two messages are independent and uniform; there is no cooperation or feedback, and receiver $i$ decodes only message $i$. Second moments averaged over messages and over a block of length $n$ are at most $P_1=p>0$ and $P_2=Q>0$ (a known schedule may vary the powers within the block). Capacity is the closure of the rates achievable with vanishing average error probability. The cross gains $a,b$ multiply \emph{powers}; the channel is \emph{weak} when $0\le a,b<1$ and \emph{one-sided} (a Z channel) when $b=0$. We write
+\[
+\Cb(t)=\tfrac12\log_2(1+t)
+\]
+for the Gaussian capacity in bits per real channel use. Figure~\ref{fig:regions} shows two of the regions determined below.
+
+\subsection{Why the problem is open}
+For strong interference ($a,b\ge1$) the capacity region has been known since Sato~\cite{Sato1981} and Han and Kobayashi~\cite{HanKobayashi1981}: both receivers can decode both messages. For weak interference the Han--Kobayashi (HK) scheme with Gaussian codebooks is achievable, and Etkin, Tse and Wang~\cite{EtkinTseWang2008} showed that a simple HK scheme is within one bit per complex use (half a bit per real use) of capacity. Exact results are much scarcer. The sum capacity is known in the \emph{noisy-interference} regime, where treating interference as noise is optimal~\cite{ShangKramerChen2009,MotahariKhandani2009,AnnapureddyVeeravalli2009}. The corner points of the region were settled by Polyanskiy and Wu~\cite{PolyanskiyWu2016}, confirming a conjecture of Costa~\cite{Costa1985IC}. At the all-private (treat-interference-as-noise) point, Beigi, Liu, Nair and Yazdanpanah~\cite{BeigiLiuNairYazdanpanah2016} proved that the boundary has a slope discontinuity on part of the very weak regime; asymmetric versions appear in the theses of Liu~\cite{Liu2016Thesis} and Ng~\cite{Ng2021Thesis}. For the Z channel, Costa~\cite{Costa2011Noisebergs}, Costa, Gohari, Nair and Ng~\cite{CostaGohariNairNg2023} and Nair and Zhao~\cite{NairZhao2025} describe the Gaussian HK region in detail, and Nair and Zhao~\cite{NairZhao2026} conjecture that Gaussian HK coding with power control achieves capacity. The slope of the boundary at Costa's corner point has been bracketed by sufficient operational weights~\cite{GohariNair2022,GohariNairNg2021} and Gaussian thresholds~\cite{CostaNair2016}, but not determined.
+
+The obstacle is the converse. Outer bounds of genie type~\cite{Kramer2004,EtkinTseWang2008,ShangKramerChen2009} are tight only at special points. Proving that Gaussian inputs are optimal for a \emph{weighted} sum of rates requires an entropy inequality whose extremisers are Gaussian \emph{and} whose Gaussian optimum moves with the weight. Several published attempts at a full solution have not survived scrutiny (for example, a one-sided claim was withdrawn because of a flaw in its outer bound~\cite{VaeziPoor2015}), and the HK region itself is not always optimal for general interference channels~\cite{NairXiaYazdanpanah2015}. Non-Gaussian inputs can also help in some Gaussian settings~\cite{DytsoTuninettiDevroye2016}.
+
+\subsection{What this paper pins down}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_regions.pdf}
+\caption{Two capacity regions determined in this paper (rates in bits per real use). (a)~A two-sided channel on the last row of Theorem~\ref{thm:two}: $p=Q=150$ and received interference $aQ=bp=1/5$. The boundary consists of curve~\eqref{eq:arc} (blue), its exchange (orange) and the axes-parallel single-user limits. The inset shows how far the exact boundary lies beyond time sharing between Costa's corner and the treat-interference-as-noise (TIN) point, in millibits of $R_1$: at most about $0.06$ bit. (b)~The Z channel example of Theorem~\ref{thm:z} with $a=1/5$, $p=800$, $Q=100$, where the received interference power $aQ=20$ is twenty times the noise. The dashed line has the exact corner slope $-w(0)$ of Corollary~\ref{cor:slope}.}
+\label{fig:regions}
+\end{figure}
+
+For $0\le T\le Q$ define
+\begin{equation}\label{eq:arc}
+\begin{aligned}
+ r_1(T)&=\Cb\!\left(\frac p{1+aT}\right),\\
+ r_2(T)&=\Cb\!\left(\frac T{1+bp}\right)+\Cb\!\left(\frac{a(Q-T)}{1+p+aT}\right).
+\end{aligned}
+\end{equation}
+The second sender uses private power $T$ and public power $Q-T$; the first sender sends only a private message. Both receivers decode the public layer. The \emph{exchanged curve} is \eqref{eq:arc} with $(a,b,p,Q)$ replaced by $(b,a,Q,p)$ and the rate coordinates swapped. At $T=0$ the curve starts at Costa's corner $(\Cb(p),\Cb(aQ/(1+p)))$; at $T=Q$ it reaches the all-private point $(\Cb(p/(1+aQ)),\Cb(Q/(1+bp)))$.
+
+\begin{theorem}[two-sided capacity region]\label{thm:two}
+Suppose $0<a,b<1$, put $c=\max(aQ,bp)$, and suppose that both bounds in one row of Table~\ref{tab:rows} hold. Then the capacity region is the downward closed convex hull of curve~\eqref{eq:arc} and its exchange, restricted to the nonnegative quadrant. The two curves form the entire Pareto boundary.
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\caption{Sufficient parameter rows for Theorem~\ref{thm:two} (powers in units of the noise power).}\label{tab:rows}
+\begin{tabular}{cc}
+\toprule
+$\min(p,Q)$ at least & $c=\max(aQ,bp)$ at most\\
+\midrule
+$3+10c$ & $1/20$\\
+$4$ & $1/13$\\
+$5$ & $1/10$\\
+$7$ & $1/8$\\
+$20$ & $1/6$\\
+$150$ & $1/5$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For example, $a=b=1/3010$ and $p=Q=3.01$ give $c=0.001$, exactly on the first threshold; at $T=1.505$ the boundary pair is $(1.001530,0.662062)$ bits to six decimals. Section~\ref{sec:region} gives a more general test (Proposition~\ref{prop:support}) for an individual support line.
+
+For the one-sided channel ($b=0$, $0<a<1$) put
+\begin{equation}\label{eq:RX}\begin{gathered}
+ R(T)=\frac{1+p+aT}{1+aT},\qquad X(T)=\frac{1+p+aT}{a+aT},\\
+ U(\tau)=\tau+\frac{\tau}{\tau-1},\qquad V(\tau)=\tau+\frac{\tau}{\tau-2}\quad(\tau>2).
+\end{gathered}\end{equation}
+These are dimensionless numbers (not rates or inputs).
+
+\begin{theorem}[Gaussian Z channel]\label{thm:z}
+Let $b=0$ and $0<a<1$. If for some $\tau>2$
+\begin{equation}\label{eq:ztest}
+ R(Q)\ge U(\tau),\qquad X(Q)\ge V(\tau),\qquad X(Q)-R(Q)\ge\tau-1,
+\end{equation}
+then the capacity region is the downward closure of the convex hull of curve~\eqref{eq:arc} at $b=0$ together with the single-user limits $R_1\le\Cb(p)$, $R_2\le\Cb(Q)$. Equivalently (Section~\ref{sec:elim}), with $k=a(1+Q)/(1-a)$, condition~\eqref{eq:ztest} holds for some $\tau>2$ if and only if
+\begin{equation}\label{eq:zalg}
+ \frac{p}{1+aQ}\ge1+\max\Bigl\{k,\ \sqrt{1+k}+\frac1{\sqrt{1+k}}\Bigr\}.
+\end{equation}
+A simpler sufficient test is $R(Q)\ge25/6$, $X(Q)\ge15/2$, $X(Q)-R(Q)\ge3/2$ (take $\tau=5/2$). If \eqref{eq:ztest} holds only with $Q$ replaced in $R,X$ by some $T_0\in[0,Q]$, then the portion $0\le T\le T_0$ of the curve (still using the full budget $Q$) lies on the capacity boundary, with the supports of Corollary~\ref{cor:slope}.
+\end{theorem}
+
+For every $a\in(0,1)$ and every finite $Q$, increasing $p$ eventually satisfies \eqref{eq:zalg}. For instance $a=1/5$, $p=800$, $Q=100$ give received interference power $20$; at $T=50$ the two rates are $3.102063$ and $2.845053$ bits. The received interference can therefore be large, but only if the interfered user is correspondingly strong: \eqref{eq:zalg} requires roughly $p\gtrsim (aQ)^2/(1-a)$ when $aQ$ is large.
+
+\begin{corollary}[supporting weights and corner slopes]\label{cor:slope}
+On each part of curve~\eqref{eq:arc} established as capacity boundary by Theorem~\ref{thm:two} or~\ref{thm:z}, the outward normal with second coefficient one is $(w(T),1)$, where
+\begin{equation}\label{eq:w}
+ w(T)=\frac{(1+aT)\,(1+p-a(1+bp))}{ap\,(1+bp+T)} .
+\end{equation}
+At Costa's corner $(\Cb(p),\Cb(aQ/(1+p)))$ the smallest supporting weight on $R_1$ is $w(0)$, and the one-sided derivative of the boundary there is $dR_2/dR_1=-w(0)$. In the Z case
+\[
+ w(0)=1+\frac{(1-a)(1+p)}{ap},
+\]
+and this holds for \emph{every} $Q>0$ as soon as
+\begin{equation}\label{eq:corner}
+ p\ge\max\Bigl\{\frac1{1-a},\ 1+\sqrt{1-a}+\frac1{\sqrt{1-a}}\Bigr\}.
+\end{equation}
+At the other end of the Z curve, $(\Cb(p/(1+aQ)),\Cb(Q))$, the largest supporting weight is $w(Q)$ under~\eqref{eq:ztest}. The exchanged statement holds at the other two-sided corner.
+\end{corollary}
+
+The threshold \eqref{eq:corner} is between $3$ and $3.13$ for $a\le1/2$ and equals $10$ at $a=9/10$. It is sufficient, not claimed necessary.
+
+\begin{theorem}[symmetric sum capacity]\label{thm:sum}
+Suppose $a=b=g$ with $0<g\le1/23$ and $p=Q=P$. Write
+\[
+ v=\frac{1-g}{1+g},\quad q_*=\frac vg,\quad \xi=P-q_*,\quad
+ P_0=q_*+\frac{1-g}{g^3}=\frac{1-g^3}{g^3(1+g)},\quad K=\frac{(1+g)^2}{4g}.
+\]
+At every power the sum capacity is at most
+\begin{equation}\label{eq:sumbound}
+ S(P,g)=\Cb((1+g)P)+\tfrac12\log_2 K .
+\end{equation}
+For $P\ge P_0$ equality holds. With $A_*=\Cb(q_*/(1+v))$, $B_*=\Cb(g^2\xi)$ and $T_*=\Cb(g(1+g)\xi)$, the segment from $(A_*+B_*,\,A_*+T_*-B_*)$ to its reflection across the diagonal lies on the capacity boundary; it has positive length for $P>P_0$.
+\end{theorem}
+
+\begin{theorem}[power needed for equality]\label{thm:power}
+In Theorem~\ref{thm:sum}, equality in \eqref{eq:sumbound} also holds at the isolated power $P=q_*$. Within Han--Kobayashi coding with independent scalar Gaussian layers conditional on a schedule, coded time sharing and average power control, \eqref{eq:sumbound} is reached only at $P=q_*$ or for $P\ge P_0$. For arbitrary codes, put $\beta_g=g/(1-5g)$; equality requires $P=q_*$ or
+\begin{equation}\label{eq:necessary}
+ P\ge q_*+\frac{(1+g)(1-5g)^2-2g(1-5g)}{g^3}.
+\end{equation}
+For $\xi>0$ every rate pair attaining \eqref{eq:sumbound} satisfies $R_i\le A_*+\Cb(g\xi\beta_g)$ for each $i$; hence for $P\ge P_0$ neither end of the sum-rate face can extend beyond the segment of Theorem~\ref{thm:sum} by more than $\tfrac12\log_2(1/(1-5g))$ bits in either rate. If $P_{\rm hit}(g)$ denotes the infimum of powers $P>q_*$ at which \eqref{eq:sumbound} is attained, then $g^3P_{\rm hit}(g)\to1$ as $g\downarrow0$.
+\end{theorem}
+
+Theorem~\ref{thm:sum} has a direct extension to unequal powers, proved in Section~\ref{sec:unequal}.
+
+\begin{corollary}[unequal powers]\label{cor:unequal}
+Let $a=b=g$ with $0<g\le1/23$ and arbitrary $p,Q>0$. Every achievable pair satisfies
+\begin{equation}\label{eq:unequal}
+ R_1+R_2\le \tfrac12\bigl[\Cb(p+gQ)+\Cb(Q+gp)\bigr]+\tfrac12\log_2K .
+\end{equation}
+If $\min(p,Q)\ge q_*$ and $\max(p,Q)\ge P_0$, write $\xi_{\max}=\max(p,Q)-q_*$ and $\xi_{\min}=\min(p,Q)-q_*$. Then the sum capacity lies below the right side of \eqref{eq:unequal} by at most
+\[
+ \tfrac14\log_2\frac{1+g\xi_{\max}+g^2\xi_{\min}}{1+g\xi_{\min}+g^2\xi_{\max}}
+ \ \le\ \tfrac14\log_2\frac{\xi_{\max}}{\xi_{\min}}
+\]
+bits (the last form when $\xi_{\min}>0$). The gap is zero when $p=Q$, and it tends to zero when $|p-Q|$ stays bounded and $\min(p,Q)\to\infty$.
+\end{corollary}
+
+\begin{remark}[generalised degrees of freedom]
+At $P=P_0\approx g^{-3}$ the received interference-to-noise ratio is $gP\approx P^{2/3}$, so the threshold of Theorem~\ref{thm:sum} sits at the interference level $\alpha=\log(\mathrm{INR})/\log(\mathrm{SNR})\approx 2/3$. This is the knee of the Etkin--Tse--Wang generalised-degrees-of-freedom curve~\cite{EtkinTseWang2008}, beyond which the per-user degrees of freedom are $1-\alpha/2$. Theorems~\ref{thm:sum} and~\ref{thm:power} show that for small fixed $g$ the corresponding HK scheme is exactly optimal at finite power from essentially this knee onward, and not before it within Gaussian HK coding. This is an interpretation, not an additional claim.
+\end{remark}
+
+\subsection{What is new and what is not}\label{sec:prior}
+
+\paragraph{Rates.} All the rates are Gaussian HK rates and are not new: formula~\eqref{eq:arc} specialises the Gaussian HK inner bound of Motahari and Khandani~\cite[\S II.C]{MotahariKhandani2009}, the high-power split of Theorem~\ref{thm:sum} is that of Mehanna, Marcos and Jindal~\cite[Theorem~1]{MehannaMarcosJindal2010} (stated in a normalisation in which rates are twice ours) and is close to Nam's scheme~\cite{Nam2017}. What is new is the matching \emph{converse} for every block code on the stated parameter sets.
+
+\paragraph{Theorem~\ref{thm:two}.} The all-private endpoint $T=Q$ attains the noisy-interference sum capacity~\cite{ShangKramerChen2009,MotahariKhandani2009,AnnapureddyVeeravalli2009}; on the whole table $\sqrt a(1+bp)+\sqrt b(1+aQ)<1$. The corner $T=0$ is the point identified by Polyanskiy and Wu~\cite[Theorem~7]{PolyanskiyWu2016}. Supports at the all-private point over an interval of weights were proved by Beigi et al.~\cite[Theorem~1]{BeigiLiuNairYazdanpanah2016} for symmetric very weak channels and in asymmetric form by Liu~\cite{Liu2016Thesis} and Ng~\cite[Theorem~3.4]{Ng2021Thesis}; Gohari, Nair and Zhao~\cite[\S III.C]{GohariNairZhao2026ITA} discuss the contacts and changes of slope. Theorem~\ref{thm:two} adds the supports at every intermediate split, so that the whole region is determined. We are not aware of an earlier determination of the full region of a two-sided weak Gaussian interference channel on an open parameter set, but the search was bounded and we make no priority claim. The practical gain is small: the all-private point is already within $\Cb(\max(aQ,bp))$ of the single-user rectangle in each coordinate (less than $0.036$ bit for $c\le1/20$), and the exact boundary beats time sharing by at most about $0.06$ bit on the last row (Figure~\ref{fig:regions}a). The interest is that the boundary is now known exactly.
+
+\paragraph{Theorem~\ref{thm:z} and Corollary~\ref{cor:slope}.} Nair and Zhao~\cite[Conjecture~1]{NairZhao2026} conjecture that the capacity region of the weak Gaussian Z channel equals the Gaussian HK region with coded time sharing and average power control. Theorem~\ref{thm:z} proves this on the set~\eqref{eq:zalg} (because the converse region coincides with an achievable Gaussian HK region there); the general conjecture remains open. Their Theorem~4, which shows that Gaussian inputs are not locally optimal for a restricted superposition functional when $a(1+Q)$ is large compared with $p$, concerns a region of parameters disjoint from~\eqref{eq:zalg}, which forces $p>(1+aQ)(1+k)>a(1+Q)$; there is no conflict. Nair and Zhao~\cite[Theorem~3]{NairZhao2025} give conditions under which the Gaussian HK region uses pure superposition; their condition already covers $p/(1+aQ)\ge4$. At Costa's corner, put $s=(1-a)(1+p)/(ap)$. Gohari and Nair~\cite[Theorem~4]{GohariNair2022} and Gohari, Nair and Ng~\cite[Proposition~1]{GohariNairNg2021} give sufficient operational weights, the latter $1+s(1+\sqrt{1+p})^2/p$, which exceed $1+s$; Costa and Nair~\cite[Theorem~1]{CostaNair2016} give the Gaussian power-control threshold, a maximum of two terms which equals $1+s$ when $p\ge4$ (because $\ln(1+p)\ge2p/(1+p)$ there and $-\ln a\le(1-a)/a$). See also Costa, Nair and Ng~\cite{CostaNairNg2017,CostaNairNg2024}. Corollary~\ref{cor:slope} shows that the operational slope equals the Gaussian one, $1+s$, under~\eqref{eq:corner}. Liu~\cite[Theorem~8]{Liu2022} showed that Gaussian optimality of a certain three-entropy functional at every dimension would give this slope; Theorem~\ref{thm:zineq} below supplies an inequality of that kind on the stated set. Related entropy tests appear in Beigi et al.~\cite[\S IV]{BeigiLiuNairYazdanpanah2016} and Liu~\cite[\S IX]{Liu2022}; in those conventions the interfering sender comes first, and in the degraded normalisation the powers are $(Q,p/a)$ with extra noise variance $1/a-1$.
+
+\paragraph{Theorems~\ref{thm:sum} and~\ref{thm:power}.} Nam~\cite[Theorem~6]{Nam2017} gives a finite-power upper bound on the symmetric sum capacity whose excess over~\eqref{eq:sumbound} is $\tfrac12\log_2((1+4g)/(1+g)^2)>0$; Nam's Theorem~8 gives a high-SNR approximation within $0.1$ bit. Bound~\eqref{eq:sumbound} is, to our knowledge, new, and so is its exact attainment. Public research notes in G.~Mergen's \emph{Agentic Information Theory} repository~\cite{MergenNotes} optimise~\eqref{eq:sumbound} within Gaussian coding on a larger gain range and pose the unrestricted vector inequality proved here as Theorem~\ref{thm:sym} on a smaller range; Section~\ref{sec:hk} uses the product calculation of the note dated 3 December 2026. The operational converses here do not depend on those notes, nor on the general claim of Khandani~\cite{Khandani2025} (see also~\cite{Khandani2020}).
+
+\paragraph{What is not claimed.} The general weak-interference capacity region, Gaussian optimality in general, the full Nair--Zhao conjecture, the necessity of any of the parameter conditions, the exact set of powers between~\eqref{eq:necessary} and $P_0$ at which the sum bound is attained, and any statement about the complex-valued channel. The results concern the real channel; a complex channel with proper complex inputs is not covered by the arguments as written.
+
+\subsection{Claims at a glance}
+
+\begin{longtable}{@{}p{0.2\textwidth}p{0.44\textwidth}p{0.3\textwidth}@{}}
+\caption{Claims, their status and how they were checked.}\label{tab:claims}\\
+\toprule
+Claim & Statement & Status and checks\\
+\midrule
+\endfirsthead
+\toprule
+Claim & Statement & Status and checks\\
+\midrule
+\endhead
+Theorem~\ref{thm:two} & Full two-sided region on six rows of Table~\ref{tab:rows} & Proof (Sections~\ref{sec:entropy}--\ref{sec:region}); row tests recomputed exactly; Proposition~\ref{prop:support} hypotheses checked exactly at 30{,}390 sample points \\
+Theorem~\ref{thm:z} & Z-channel region on \eqref{eq:ztest}, equivalently \eqref{eq:zalg} & Proof (Section~\ref{sec:z}); equivalence \eqref{eq:zalg} checked against a direct search; numerical counterexample searches negative\\
+Corollary~\ref{cor:slope} & Exact supporting weights; corner slope $-w(0)$ under~\eqref{eq:corner} for every $Q$ & Proof (Sections~\ref{sec:region}, \ref{sec:z}); consistent with the Gaussian threshold of~\cite{CostaNair2016}\\
+Theorem~\ref{thm:sum} & Sum bound \eqref{eq:sumbound} at all powers; equality for $P\ge P_0$ & Proof (Section~\ref{sec:sym}); six-step table and twelve tail values recomputed in rational arithmetic\\
+Theorem~\ref{thm:power} & Necessary power \eqref{eq:necessary}; equality set within Gaussian HK; $g^3P_{\rm hit}\to1$ & Proof (Section~\ref{sec:power}); identities checked symbolically\\
+Corollary~\ref{cor:unequal} & Unequal-power sum bound within an explicit gap & Proof (Section~\ref{sec:unequal}); identities checked symbolically\\
+Theorems~\ref{thm:single}, \ref{thm:zineq}, \ref{thm:sym} & Entropy inequalities for arbitrary independent vectors of finite second moment & Proofs; numerical searches with non-Gaussian scalar inputs found no violation\\
+Section~\ref{sec:scope} & Extrapolation fails at $a=b=1/2$, $P=8$; inequality~\eqref{eq:sym} fails for $16g>(1+g)^4$; limit of the path method & Proofs (elementary)\\
+\midrule
+Not claimed & General weak region; full Nair--Zhao conjecture; necessity of the conditions; complex channel & Open\\
+\bottomrule
+\end{longtable}
+
+\subsection{Notation}
+
+\begin{longtable}{@{}p{0.2\textwidth}p{0.74\textwidth}@{}}
+\caption{Main notation. Symbols introduced inside a proof are local to that proof.}\label{tab:notation}\\
+\toprule
+Symbol & Meaning\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning\\
+\midrule
+\endhead
+$a,b$ & cross gains, multiplying powers; $g$ when $a=b$\\
+$p,Q$ & average power budgets of senders 1 and 2; $P$ when equal\\
+$T$ & private power of sender 2 on curve \eqref{eq:arc}; $Q-T$ is its public power\\
+$\Cb(t)$ & $\tfrac12\log_2(1+t)$, bits per real use\\
+$\cz(t)$ & $\tfrac12\ln(1+t)$, nats per real use\\
+$h,\ I$ & differential entropy and mutual information in nats, divided by the block length $n$\\
+$G$ & standard Gaussian vector of length $n$, independent of everything else\\
+$N_\Sigma$ & Gaussian vector with covariance $\Sigma\otimes I_n$\\
+$u,v$ & reference variances of the (scaled) inputs $A,B$\\
+$D_A(x)$ & signed entropy difference at a Gaussian reference, \eqref{eq:D}; convex in $x$\\
+$D_{AB}(M)$ & joint entropy difference for a $2\times2$ precision matrix $M$, \eqref{eq:DAB}\\
+$\partial_M[H]$ & derivative of $D_{AB}$ at $M$ in the symmetric direction $H$\\
+$J_l(U)$ & directional Fisher information, Section~\ref{sec:entropy}\\
+$[l,r]_D$ & secant slope $(D(r)-D(l))/(r-l)$\\
+$w(T)$ & supporting weight on $R_1$, \eqref{eq:w}\\
+$R,X,U,V,\tau$ & dimensionless quantities of the Z test \eqref{eq:RX}\\
+$v,q_*,\xi,P_0,K$ & symmetric quantities of Theorem~\ref{thm:sum}; $\xi=P-q_*$ is the excess power\\
+\bottomrule
+\end{longtable}
+
+\subsection{Plan of the paper}
+Section~\ref{sec:coding} records achievability and reduces the converse to finite codebooks. Section~\ref{sec:entropy} develops the single analytic tool: a comparison of entropies at a Gaussian reference, ordered by precision matrices (Lemma~\ref{lem:compare}), and two integration paths built from it (Lemmas~\ref{lem:path} and~\ref{lem:affine}). Section~\ref{sec:side} turns a receiver's observation into a joint observation of both inputs. Sections~\ref{sec:region} and~\ref{sec:z} prove Theorems~\ref{thm:two} and~\ref{thm:z}. Section~\ref{sec:sym} proves the power-independent inequality behind Theorem~\ref{thm:sum}, Section~\ref{sec:unequal} the corollary, and Section~\ref{sec:power} the power thresholds. Section~\ref{sec:scope} explains where the method stops, and Section~\ref{sec:checks} lists the computations. Section~\ref{sec:summary} summarises the results in plain language.
+
+\section{Coding and normalisation}\label{sec:coding}
+
+\paragraph{Achievability of \eqref{eq:arc}.} Generate independent centred Gaussian layers $X_1,U_2,V_2$ with variances $p,Q-T,T$ and send $X_2=U_2+V_2$; a layer of variance zero is absent. Both receivers decode $U_2$ first. The two signal-to-noise ratios for $U_2$ are
+\[
+ \frac{a(Q-T)}{1+p+aT}\quad\text{(receiver 1)},\qquad \frac{Q-T}{1+bp+T}\quad\text{(receiver 2)};
+\]
+the first is no larger since $a(1+bp)\le1+p$. After subtraction the intended private layers have ratios $p/(1+aT)$ and $T/(1+bp)$. This gives \eqref{eq:arc}.
+
+Here and in Section~\ref{sec:sym}, codewords are generated independently across layers and indices, with independent coordinates of the indicated laws. At each decoding step the true earlier layers are supplied for the error analysis; the undecoded layers then act, in the ensemble, as independent Gaussian noise. For joint decoding, each nonempty subset of the layers being decoded is tested with its information density conditioned on the complementary layers. The correct tuple passes thresholds slightly below the per-use mutual informations with probability tending to one, by the law of large numbers. For a tuple wrong on exactly one such subset, the changed codewords are independent of the output given the correct complementary codewords, so the likelihood ratio for that subset has expectation one; by Markov's inequality a false tuple passes a threshold of $n(I-\epsilon)$ bits with probability at most $2^{-n(I-\epsilon)}$. A union bound over tuples gives vanishing error at rates strictly inside the subset constraints. The first decoding failure lies in the union of the events analysed with correct previous layers, and the sum of the receivers' error probabilities controls the joint error.
+
+A small power back-off handles the power constraint. The message-averaged power in each coordinate has bounded variance (Gaussian fourth moment and Jensen's inequality), and these averages are independent across coordinates, so Chebyshev's inequality and averaging over the ensemble select deterministic codes satisfying both budgets. Continuity and closure let the back-off and the rate losses tend to zero. Concatenation with independent sub-messages gives convex combinations, and either message rate can be lowered.
+
+\paragraph{The converse may use finite codebooks.} A deterministic block code takes finitely many input values. Allowing private randomisation gives the same closure. For a randomised code with error $\epsilon_n\to0$, sample an encoding for each message from its prescribed law, independently across transmitters, and include any decoder randomness in the sampled design. If $\epsilon_n>0$, keep the designs with error at most $\sqrt{\epsilon_n}$; by Markov's inequality this event has probability at least $1-\sqrt{\epsilon_n}$ (at zero error keep the almost surely successful designs). The mean of each power conditional on retention is at most $P_i/(1-\sqrt{\epsilon_n})$.
+
+One retained design need not satisfy both power bounds. Approximate the conditional mean pair to within $o(1)$ by a finite average of retained power pairs (possible at each fixed $n$ by integrability and the law of large numbers). Carath\'eodory's theorem in the plane represents that average by at most three of the pairs with convex weights. Round each weight down to a multiple of $1/m_n$ and concatenate the corresponding numbers of blocks, filling unused slots with silence, with independent sub-messages and a known schedule. This loses at most three slots and cannot increase either average power. Choosing $m_n\to\infty$ slowly enough that $m_n\sqrt{\epsilon_n}\to0$, the union bound gives reliability. Since $P_i>0$, an extra silence fraction tending to zero restores both exact budgets without changing the limiting rates.
+
+Subtracting the deterministic mean of each input vector translates the observations by known vectors and reduces second moments; the centred vectors remain independent. No independence across the coordinates of a codeword is assumed.
+
+\paragraph{Units.} From here on $h$ and $I$ are \emph{nats divided by the block length $n$}, also for pairs of $n$-vectors, and $\cz(x)=\tfrac12\ln(1+x)$. Each occurrence of $G$ in a marginal law denotes an independent standard Gaussian vector of length $n$. Fano's inequality and data processing give $R_i\ln2\le I(X_i;Y_i)+o(1)$ along reliable code sequences with finite limiting rates. Revealing the independent interfering input gives $R_i\le\Cb(P_i)$. We use $h(U)\le h(G)+\tfrac12\ln(\E\|U\|^2/n)$, which follows from nonnegativity of relative entropy against an isotropic Gaussian with the same second moment per coordinate.
+
+\section{Entropy at a Gaussian reference}\label{sec:entropy}
+
+This section contains the one analytic tool of the paper. The idea is to measure how far an input is from a Gaussian of a chosen \emph{reference} variance by a signed entropy difference along Gaussian smoothing, and to compare joint observations of two inputs with separate observations by moving along paths of $2\times2$ precision matrices.
+
+For a centred finite-support random vector $A$ and a reference variance $u\ge0$ define
+\begin{equation}\label{eq:D}
+ D_A(x)=h(G)-h\bigl(\sqrt{x}A+\sqrt{1-ux}\,G\bigr),\qquad x\ge0,\quad ux<1 .
+\end{equation}
+Here $D_A(0)=0$. The reference variance need not bound the power of $A$, so $D_A$ can have either sign; it vanishes identically when $A$ is Gaussian of variance $u$. For independent $A,B$ with reference variances $u,v$ write $K_0=\diag(u,v)$; matrices below act identically on every coordinate. For a positive definite matrix $M$ with $M^{-1}-K_0$ positive definite (call such $M$ \emph{admissible}) let
+\begin{equation}\label{eq:DAB}
+ U_M=(A,B)^\top+N_{M^{-1}-K_0},\qquad D_{AB}(M)=h(N_{M^{-1}})-h(U_M).
+\end{equation}
+If $L^\top L=M$ then, with $W=L(A,B)^\top+N_{I-LK_0L^\top}$,
+\begin{equation}\label{eq:W}
+ D_{AB}(M)=2h(G)-h(W),
+\end{equation}
+by an invertible change of coordinates. At a diagonal $M$ the difference splits into the two scalar differences.
+
+\paragraph{Directional derivatives.} For a pair $U$ with density $f$ and a real column $l=(l_1,l_2)^\top$ let
+\[
+ S_l(U)=(l_1\nabla_1+l_2\nabla_2)\log f(U),\qquad J_l(U)=n^{-1}\E\|S_l(U)\|^2 ,
+\]
+and use $J$ with the ordinary gradient for a single block. Write $\partial_M[H]$ for the derivative of $D_{AB}$ at $M$ in the symmetric direction $H$.
+
+\begin{lemma}[comparison by precision]\label{lem:compare}
+For admissible $M\preceq F$ and $H\succeq0$,
+\begin{equation}\label{eq:mono}
+ \partial_M[H]\le\partial_F[H],\qquad
+ \partial_{\diag(\alpha,\beta)}[H]=H_{11}D'_A(\alpha)+H_{22}D'_B(\beta).
+\end{equation}
+For $M=\begin{pmatrix}x&z\\z&t\end{pmatrix}$ and $E_{11}=\diag(1,0)$,
+\begin{equation}\label{eq:schur}
+ \partial_M[E_{11}]\ge D'_A(x-z^2/t).
+\end{equation}
+The scalar differences are convex. If the power of $A$ is at most $u$, then $D_A\ge0$ and $D_A'\ge0$.
+\end{lemma}
+
+\begin{proof}
+All derivatives are taken inside the open set of positive noise covariances; on a compact subset the eigenvalues are bounded above and away from zero. At fixed block length the density is a finite mixture of translates of a Gaussian, so its derivatives in position or covariance, to any fixed order, are bounded by a polynomial times a decaying Gaussian, uniformly on the compact set. One component with positive weight bounds the density below by $\exp(-C(1+\|x\|^2))$, so the log-density grows at most quadratically; the score is a convex combination of affine scores and grows at most linearly. These bounds justify differentiating the entropy, interchanging integrals and discarding boundary terms in integration by parts. No uniformity over block lengths is needed.
+
+Adding covariance $\delta ll^\top$ differentiates the density at $\delta=0$ by half the sum of second spatial derivatives along $l$ over the $n$ coordinate pairs. This heat equation and integration by parts give the directional de~Bruijn identity $\frac{d}{d\delta}h=J_l/2$. For a fixed vector $w$, since the derivative of the inverse is $-M^{-1}ww^\top M^{-1}$, differentiating the Gaussian log-determinant and the entropy gives
+\begin{equation}\label{eq:deriv}
+ 2\,\partial_M[ww^\top]=J_{M^{-1}w}(U_M)-w^\top M^{-1}w .
+\end{equation}
+At a diagonal matrix, independence of the two blocks and zero-mean scores give the second formula of~\eqref{eq:mono}.
+
+For the first, set $\Delta=M^{-1}-F^{-1}\succeq0$ and couple $U_M=U_F+N_\Delta$ by independent addition. The score in~\eqref{eq:deriv} equals
+\[
+ \E\bigl[S_{F^{-1}w}(U_F)-w^\top N_\Delta\bigm| U_M\bigr]:
+\]
+the first term gives the derivative along $F^{-1}w$ (differentiate the convolution), and Gaussian integration by parts in $N_\Delta$ gives the derivative along $\Delta w$; this also holds for singular $\Delta$, writing the noise as a linear image of a standard normal vector. Conditional Jensen and independence give $J_{M^{-1}w}(U_M)\le J_{F^{-1}w}(U_F)+w^\top\Delta w$. Substituting in~\eqref{eq:deriv} proves~\eqref{eq:mono} for rank-one directions, and for every $H\succeq0$ by spectral decomposition. In particular, for $0\prec M-H\preceq M\preceq F$, integration along the segment gives
+\begin{equation}\label{eq:decrease}
+ D_{AB}(M-H)\ge D_{AB}(M)-\partial_F[H].
+\end{equation}
+
+For~\eqref{eq:schur}, put $\eta=z^2/t$ and decrease $x$ to $x'>\eta$, giving $M'$. Then
+\[
+ (M')^{-1}-M^{-1}=\Bigl(\frac1{x'-\eta}-\frac1{x-\eta}\Bigr)\ell\ell^\top,\qquad \ell=(1,-z/t)^\top ,
+\]
+so the new observation adds independent Gaussian noise in direction $\ell$. The entropy increase equals the mutual information between the added noise and the sum; by data processing it is at least the increase in the first marginal, and for the Gaussian reference this bound is exact (the second block minus $\ell_2$ times the first is unchanged and independent of both the first block and the added noise, since $(M^{-1})_{21}/(M^{-1})_{11}=\ell_2$). Subtraction gives $D_{AB}(M)-D_{AB}(M')\ge D_A(x-\eta)-D_A(x'-\eta)$; letting $x'\uparrow x$ proves~\eqref{eq:schur}.
+
+The one-block version of~\eqref{eq:mono} gives convexity of $D_A$. It extends to $x=0$ by~\eqref{eq:D}, or by bounding the mutual information of the corresponding Gaussian observation by its Gaussian power bound; this gives $D_A(x)=O(x)$ near zero, so the right derivative at zero is finite and is the limit of the derivatives. If the power of $A$ is at most $u$, Gaussian maximum entropy gives $D_A\ge0$, and convexity with $D_A(0)=0$ gives $D_A'\ge0$.
+\end{proof}
+
+We also use a quantitative form of scalar convexity. For $x>0$ put $s=1/x-u$ and $J(s)=J(A+\sqrt sG)$. Then
+\begin{equation}\label{eq:curv}
+ 2D'_A(x)=(s+u)^2J(s)-(s+u),\qquad D''_A(x)\ge 2D'_A(x)^2 .
+\end{equation}
+For the second formula: after adding independent noise of variance $d>0$, the score is the conditional expectation, given the sum, of either summand's score; conditional Jensen applied to a weighted average gives $J(s+d)\le r^2J(s)+(1-r)^2/d$, and minimising over $r$ gives $J(s+d)\le J(s)/(1+dJ(s))$, so $J'(s)\le-J(s)^2$. Differentiate the first formula and complete the square.
+
+\subsection{A continuous comparison}
+
+\begin{lemma}\label{lem:path}
+Let $M=\begin{pmatrix}x&z\\z&t\end{pmatrix}$ be admissible with $z>0$, and fix $\beta>t$ with $v\beta<1$. Write
+\[
+ \eta=\frac{z^2}{t},\qquad d=\frac{z^2}{\beta-t},\qquad L_0=x-\eta,\qquad \alpha_1=s+\eta+d .
+\]
+If $s\ge0$ and $\alpha_1\le L_0$, then
+\begin{equation}\label{eq:lempath}
+ D_{AB}(M)\ge H_A + D_B(\beta)-(\beta-t)D'_B(\beta),
+\end{equation}
+where $H_A$ may be any one of
+\begin{gather*}
+ \text{(i) }  D_A(s)+(2\eta+d)D'_A(s)+D_A(L_0)-D_A(\alpha_1),\\
+ \text{(ii) }  D_A(s)+(x-s)D'_A(s),\qquad
+ \text{(iii) }  D_A(L_0-d)+(\eta+d)D'_A(s).
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+First take $s>0$. For $0\le y\le1$ set
+\[
+ r=\beta-y(\beta-t),\quad f=\frac{y^2z^2}{r},\quad
+ M_y=\begin{pmatrix}s+f&yz\\yz&r\end{pmatrix},\quad \alpha=s+f+yd .
+\]
+Then $\det M_y=sr$ and, with primes denoting $d/dy$,
+\[
+ F_y-M_y=yV,\qquad M'_y=\alpha' E_{11}-V,\qquad
+ F_y=\diag(\alpha,\beta),\qquad V=\begin{pmatrix}d&-z\\-z&\beta-t\end{pmatrix}\succeq0 .
+\]
+Admissibility of $M$ gives $uL_0<1$ from its first inverse diagonal, so $F_y$ and $M_y$ are admissible. The first Schur complement of $M_y$ is $s$. Lemma~\ref{lem:compare} and $\alpha'\ge d$ give
+\[
+ \frac{d}{dy}D_{AB}(M_y)\ge \alpha'D'_A(s)-dD'_A(\alpha)-(\beta-t)D'_B(\beta).
+\]
+At $y=1$ increase the first diagonal entry to $x$; by~\eqref{eq:schur} this final increment is at least $D_A(L_0)-D_A(s)$. The total contribution of $A$ is therefore at least
+\[
+ D_A(L_0)+(\eta+d)D'_A(s)-I_0,\qquad I_0=d\int_0^1 D'_A(\alpha(y))\,dy .
+\]
+For (i): $\alpha'-d\ge0$ integrates to $\eta$ and $D'_A(\alpha)\ge D'_A(s)$, so $I_0\le D_A(\alpha_1)-D_A(s)-\eta D'_A(s)$. Form (ii) follows from $D_A(L_0)-D_A(\alpha_1)\ge(L_0-\alpha_1)D'_A(s)$. For (iii), $\alpha(y)\le L_0-d+yd$ gives $I_0\le D_A(L_0)-D_A(L_0-d)$. At $s=0$, integrate first at small positive $s$ and pass to the limit in the expression containing $I_0$ before bounding it: admissibility persists by the strict product bounds, and the integrands converge uniformly by continuity of the scalar derivative, including its right limit at zero. This also covers $\alpha_1=L_0$.
+\end{proof}
+
+\subsection{An affine comparison}
+
+For a scalar function $D$ write $[l,r]_D=(D(r)-D(l))/(r-l)$ for $l<r$.
+
+\begin{lemma}\label{lem:affine}
+Let $M$ be as in Lemma~\ref{lem:path}, and suppose the power of $A$ is at most $u$. Put
+\[
+ 0<k<t,\qquad t_0=t+k,\qquad d=z^2/k,\qquad L_0=x-z^2/t .
+\]
+If $d\le L_0$ and $S\ge t^2/(t-k)$ with $vS<1$, then
+\begin{equation}\label{eq:affine}
+ D_{AB}(M)\ge D_A(L_0)-D_A(d)+D_B(t_0)-k\,[t_0,S]_{D_B}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $0\le y\le1$ and small $s>0$ put
+\[
+ r=t_0-yk,\quad f=\frac{y^2z^2}{r},\quad \alpha=s+yd,\quad
+ \beta=\frac{r^2}{r-yk}=t_0+\frac{k^2y^2}{t_0-2yk},\quad
+ M_y=\begin{pmatrix}s+f&yz\\yz&r\end{pmatrix}.
+\]
+Both denominators are positive because $k<t$, and $\det M_y=sr$. The matrix $\diag(\alpha,\beta)-M_y$ has nonnegative diagonal and zero determinant, so $M_y\preceq\diag(\alpha,\beta)$. Since $\alpha\le s+d\le s+L_0$ with $uL_0<1$ strict (so $u(s+d)<1$ for small $s>0$, also when $d=L_0$) and $\beta\le\beta(1)=t^2/(t-k)\le S$, the diagonal entries stay admissible for small $s$. The first Schur complement of $M_y$ is $s$, and
+\[
+ M'_y=(f'+d)E_{11}-\begin{pmatrix}d&-z\\-z&k\end{pmatrix},
+\]
+where the subtracted matrix is positive semidefinite (its determinant is $dk-z^2=0$). By~\eqref{eq:mono} and~\eqref{eq:schur},
+\[
+ \frac{d}{dy}D_{AB}(M_y)\ge(f'+d)D'_A(s)-dD'_A(\alpha)-kD'_B(\beta).
+\]
+Integrate, and finally increase the first diagonal entry to $x$, gaining at least $D_A(L_0)-D_A(s)$ by~\eqref{eq:schur}. Since $\alpha'=d$, the net contribution of $A$, including its initial value, is at least
+\[
+ D_A(s)+(z^2/t+d)D'_A(s)+D_A(L_0)-D_A(s+d).
+\]
+As $s\downarrow0$ this tends to at least $D_A(L_0)-D_A(d)$, using $D'_A(0+)\ge0$. The function $\beta(y)$ is convex (differentiate the last quotient twice), so $\beta(y)\le t_0+(S-t_0)y$ and $\int_0^1D'_B(\beta(y))\,dy\le[t_0,S]_{D_B}$; here $S>t_0$ because $t^2/(t-k)-t_0=k^2/(t-k)>0$.
+\end{proof}
+
+\subsection{Beyond finite codebooks}\label{sec:extension}
+
+The inequalities below that contain only fixed Gaussian-smoothed entropies extend to independent finite-second-moment vectors in every fixed dimension. Replace the inputs separately by conditional expectations on increasing finite partitions generating their Borel $\sigma$-algebras. These approximations preserve centring and power bounds (Jensen) and converge in mean square. The densities after adding a fixed nondegenerate Gaussian converge pointwise (bounded continuity of the kernel) and share a finite upper bound $M_0$. Fatou's lemma applied to $f\ln(M_0/f)$ gives lower semicontinuity of entropy; applied to $f\ln(f/\phi)-f+\phi$ for a fixed standard normal density $\phi$ it gives lower semicontinuity of relative entropy, and cross entropies against $\phi$ converge by mean-square convergence; together these give upper semicontinuity of entropy, hence convergence.
+
+At positive scalar noise variance the limiting entropy is differentiable. On a compact interval of $(0,\infty)$ the variance derivative of the Gaussian kernel is bounded by a polynomial times a wider Gaussian; the log-density of the mixture grows at most quadratically, uniformly there (use a fixed ball of shifts of positive probability for the lower bound); convolving the derivative bound with the input law and multiplying by $1+\|x\|^2$ gives an integrable majorant by the second moment, so differentiation under the integral is justified. Convex derivatives in~\eqref{eq:D} then converge at interior points, by bounding them between left and right secants and shrinking the secant lengths. This justifies the derivative that appears in Theorem~\ref{thm:single}.
+
+\section{Side information and a single-user inequality}\label{sec:side}
+
+Let $A,B$ have reference variances $u,v$ and let a receiver observe $Y=A/\sqrt b+B+G$ with $b>0$. Define
+\begin{equation}\label{eq:side}
+ x=\frac1{u+b(1+v)},\quad z=\sqrt b\,x,\quad
+ L=\begin{pmatrix}\sqrt x&\sqrt{bx}\\0&\sqrt{t-bx}\end{pmatrix},\quad e=t+\frac{ux}{1+v}.
+\end{equation}
+Assume $t>bx$ and $ve<1$. Then $M=L^\top L$ has entries $x,z,t$. The noise covariance in~\eqref{eq:W} has first diagonal entry $bx>0$ and determinant $(1-ux)(1-ve)>0$, so the first block of $W$ has the law of $\sqrt{bx}\,Y$. The second block may be supplied to the receiver as side information, completing the original Gaussian noise by Gaussian regression; only the intended receiver's marginal law matters.
+
+For independent Gaussian reference inputs the second block is independent of the first block and of $A$ jointly, since both cross-covariances vanish. Given $A$, the translated reference pair has covariance $\diag(1-ux,1)$; after whitening, the squared length of the coefficient of $B$ is $bx/(1-ux)+t-bx=e$, and an orthogonal change of the two whitened coordinates leaves one pure standard noise component independent of the other transformed component. The difference of conditional entropies is therefore $D_B(e)$ (this uses a translation for each value of $A$, even when $u=0$). Writing $I^G$ for the information at the Gaussian reference, the chain rule gives
+\begin{equation}\label{eq:sideinfo}
+\begin{aligned}
+ I(A;Y)&\le I(A;W)=I^G(A;Y)-D_{AB}(M)+D_B(e),\\
+ I(B;B+G)&=\cz(v)-D_B(q),\qquad q=1/(1+v).
+\end{aligned}
+\end{equation}
+The differences are signed; replacing them by relative entropies would require additional second-moment terms.
+
+\begin{theorem}[one input against independent additive interference]\label{thm:single}
+Let $X,B$ be independent real $n$-vectors of finite second moments with $\E\|X\|^2/n\le p$, and put $I_B(s)=I(B;\sqrt sB+G)$. If $0<t<\beta$,
+\[
+ \frac2t+\frac1{\beta-t}\le 1+p,\qquad e=t+\frac p{1+p},
+\]
+then
+\begin{equation}\label{eq:single}
+ I(X;X+B+G)\le \cz(p)-I_B(e)+I_B(\beta)-(\beta-t)I'_B(\beta).
+\end{equation}
+For example, $t=2/5$ and $\beta=4/5$ work for $p\ge13/2$.
+\end{theorem}
+
+\begin{proof}
+Centring costs no information. In~\eqref{eq:side} use $b=1$, $A=X$, $u=p$, $v=0$; then $x=z=1/(1+p)$ and $t>x$. The displayed hypothesis is exactly $2\eta+d\le x$ in Lemma~\ref{lem:path}, and its form (ii) at $s=0$ gives $H_A\ge0$. Since $D_B=-I_B$ at reference variance zero, \eqref{eq:sideinfo} gives~\eqref{eq:single}. The extension to second moments is Section~\ref{sec:extension}. Gaussian $X$ of full power with deterministic $B$ gives equality.
+\end{proof}
+
+\section{The two-sided region}\label{sec:region}
+
+Fix $T$ and put $A=\sqrt b X_1$, $B=\sqrt a X_2$, with reference variances $u=bp$ and $v=aT$. The actual power of $B$ may exceed $v$ (even when $v=0$); this is why the differences are signed. At receiver~1 use~\eqref{eq:side} with $A,B$ in that order; at receiver~2 interchange them and replace $b$ by $a$. Write
+\[
+\begin{aligned}
+ x_1&=\frac1{b(1+p+v)}, &z_1&=\sqrt b\,x_1, & e_1&=t_1+\frac{ux_1}{1+v},\\
+ x_2&=\frac1{a(1+T+u)}, &z_2&=\sqrt a\,x_2, & e_2&=t_2+\frac{vx_2}{1+u}.
+\end{aligned}
+\]
+Put $q=1/(1+v)$, choose $t_i>z_i^2/x_i$, $0<k<t_1$ and $\beta_2>t_2$, and write
+\[
+ \eta_i=z_i^2/t_i,\quad L_i=x_i-\eta_i,\quad d_1=z_1^2/k,\quad
+ d_2=z_2^2/(\beta_2-t_2),\quad t_0=t_1+k .
+\]
+
+\begin{proposition}[an individual support]\label{prop:support}
+Assume $a(1+u)<1$ and $t_0\le q$, and let
+\[
+ S\ge\max\{e_1,\,t_1^2/(t_1-k)\},\qquad
+ \lambda=\frac{x_2-q}{e_1-t_1},\qquad m=\max(\beta_2,e_2).
+\]
+Require $vS<1$, $um<1$, $ve_1<1$, $ue_2<1$ and $d_1\le L_1$. Then the tests
+\begin{equation}\label{eq:proptests}
+ L_2\ge S+\eta_2+d_2,\qquad \lambda\,\bigl[L_1-\max\{d_1,m\}\bigr]\ge m-t_2
+\end{equation}
+certify that $(1+\lambda)R_1+R_2\le(1+\lambda)r_1(T)+r_2(T)$ for every achievable pair, and $1+\lambda=w(T)$.
+\end{proposition}
+
+\begin{proof}
+The gain condition gives $x_2>q$, so $\lambda>0$; also $e_1-q=t_1-1/(1+p+v)>0$. We claim
+\begin{equation}\label{eq:weighted}
+ \lambda D_{AB}(M_1)+D_{BA}(M_2)\ge D_A(e_2)+\lambda D_B(e_1)+D_B(q).
+\end{equation}
+Apply Lemma~\ref{lem:affine} at receiver~1 (the power of $A$ is at most $u$) and form (ii) of Lemma~\ref{lem:path} at receiver~2 with $s=S$ (no power assumption on $B$ is needed there). Both applications are admissible by~\eqref{eq:proptests} and the product tests. For $A$, the first term contributes at least $\lambda[D_A(L_1)-D_A(d_1)]$. Since $D_A'$ is nonnegative and nondecreasing, \eqref{eq:proptests} bounds this below by $(m-t_2)D'_A(m)$. Adding $D_A(\beta_2)-(\beta_2-t_2)D'_A(\beta_2)$ gives at least $D_A(e_2)$: if $m=\beta_2$ this is monotonicity, and if $m=e_2>\beta_2$ it follows from $(e_2-t_2)D'_A(e_2)-(\beta_2-t_2)D'_A(\beta_2)\ge(e_2-\beta_2)D'_A(e_2)\ge D_A(e_2)-D_A(\beta_2)$.
+
+For $B$ write $D=D_B$. It remains to show
+\[
+ \lambda\bigl[D(e_1)-D(t_0)+k[t_0,S]_D\bigr]\le D(S)-D(q)+(x_2-S)D'(S).
+\]
+Put $l=[q,S]_D$. The secants on $[t_0,e_1]$ and $[t_0,S]$ are at most $l$ by convexity, since $t_0\le q<e_1\le S$; so the left side is at most $\lambda(e_1-t_0+k)l=\lambda(e_1-t_1)l=(x_2-q)l$. As $x_2\ge S$ and $D'(S)\ge l$, the right side is at least $(x_2-q)l$. These comparisons hold whatever the sign of $l$. This proves~\eqref{eq:weighted}.
+
+Now use independence to split one copy of the first information in the Fano bound. Since $h(Y_1\mid A)=h(B+G)$,
+\begin{equation}\label{eq:fano}
+\begin{aligned}
+ [(1+\lambda)R_1+R_2]\ln2
+ &\le h(Y_1)-h(G)+\lambda I(A;Y_1)+I(B;Y_2)-I(B;B+G)+o(1)\\
+ &\le \cz(p+aQ)+\lambda\,\cz\!\Bigl(\frac p{1+v}\Bigr)+\cz\!\Bigl(\frac T{1+u}\Bigr)-\cz(v)+o(1).
+\end{aligned}
+\end{equation}
+The full output has average second moment per coordinate at most $1+p+aQ$ by centring and independence; apply Gaussian maximum entropy to it, and~\eqref{eq:sideinfo} with~\eqref{eq:weighted} to the other three terms. The reference variances are fixed independently of the block length. By $\cz(p+aQ)=\cz(v)+r_1(T)\ln 2+[r_2(T)-\Cb(T/(1+u))]\ln2$ the second line equals $[(1+\lambda)r_1(T)+r_2(T)]\ln2$. Direct substitution gives $1+\lambda=w(T)$ in~\eqref{eq:w}.
+\end{proof}
+
+\subsection{Uniform proof of Theorem~\ref{thm:two}}
+
+Choose a row of Table~\ref{tab:rows2}, with $\min(p,Q)\ge P_{\min}$ and $\max(aQ,bp)\le c$; the first row is a continuum indexed by $0<\epsilon\le1/2$, and for a given channel in that row one may take $\epsilon=10\max(aQ,bp)$. The parameters $\tau,\theta,S$ fix the choices below.
+
+\begin{table}[h]
+\centering
+\caption{Path parameters used in the proof of Theorem~\ref{thm:two}.}\label{tab:rows2}
+\begin{tabular}{ccccc}
+\toprule
+$P_{\min}$ & $c$ & $\tau$ & $\theta$ & $S$\\
+\midrule
+$3+\epsilon$ & $\epsilon/10$ & $2+\epsilon/2$ & $2$ & $3/\epsilon$\\
+$4$ & $1/13$ & $5/2$ & $9/5$ & $2$\\
+$5$ & $1/10$ & $7/2$ & $2$ & $2$\\
+$7$ & $1/8$ & $26/5$ & $2$ & $2$\\
+$20$ & $1/6$ & $16$ & $2$ & $2$\\
+$150$ & $1/5$ & $120$ & $2$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To check~\eqref{eq:proptests} for all $T$ at once, put
+\begin{gather*}
+ \Lambda=1+u,\quad \Gamma=\Lambda+T,\quad M_0=1+p+v,\quad \delta=\frac{1+v}{M_0},\\
+ t_1=\frac{\tau}{M_0},\quad k=\frac{\theta}{M_0},\quad \kappa=1-Sa\Gamma,\quad
+ \beta_2=\frac{35}{6\Gamma\kappa},\quad t_2=\tfrac35\beta_2 .
+\end{gather*}
+Substitution gives
+\[
+ e_1=q+\frac{\tau-1}{M_0},\quad x_1=\frac{1-\delta}u,\quad L_1=x_1\Bigl(1-\frac1\tau\Bigr),\quad
+ d_1=\frac{x_1}{\theta},\quad e_2-t_2=\frac{T}{\Lambda\Gamma},\quad \frac1\lambda=\frac{(1-\delta)a\Gamma}{1-a\Lambda},
+\]
+and $2\eta_2+d_2=\tfrac{35}6z_2^2/\beta_2=x_2-S$, which explains the choice of $\beta_2$. Define the uniform bounds
+\[
+\begin{aligned}
+ j&=\frac{1+c}{P_{\min}+1+c},\qquad \rho=\frac{c(1+c)}{P_{\min}},\qquad \kappa_0=1-S(c+\rho),\qquad
+ B_0=\frac{35}{6(1-S\rho)},\\
+ \Gamma_0&=\frac{c+\rho}{1-\rho},\qquad A_0=\frac{7\rho}{3\kappa_0(1-\rho)},\\
+ \ell_0&=(1-j)\Bigl(1-\frac1\tau\Bigr)\Bigl(1+\frac1c\Bigr),\\
+ \sigma_0&=(1-j)\Bigl(1-\frac1\tau-\frac1\theta\Bigr)\Bigl(1+\frac1c\Bigr).
+\end{aligned}
+\]
+The scalar tests are
+\[
+\begin{aligned}
+ &\tau>\theta>0,\quad \tau>1,\quad (\tau+\theta)j\le1,\quad
+ \tau^2\le S(\tau-\theta)(1+P_{\min}),\quad S(c+\rho)<\tfrac12,\\
+ &B_0<1+\tfrac1c,\qquad \tfrac35B_0+1<1+\tfrac1c,\\
+ &\ell_0>\max\{B_0+A_0,\ \tfrac35B_0+1+\Gamma_0\},\\
+ &\sigma_0>\max\{A_0,\Gamma_0\}.
+\end{aligned}
+\]
+Indeed $\delta\le j$ gives $t_0\le q$, hence $e_1<2\le S$. The fourth test bounds $t_1^2/(t_1-k)$ by $S$. We have $a\Lambda\le\rho$ and $a\Gamma=v+a\Lambda\le c+\rho$, hence $\kappa\ge\kappa_0>1/2$, $vS<1$ and $a\Lambda<1$. Also $t_1>1/M_0$ and $t_2>1/\Gamma$, the required lower bounds. Since $\omega(1-Sa\omega)$ increases in $\omega$ up to $\omega=\Gamma$ on this range, $\Gamma\kappa\ge\Lambda(1-S\rho)$. It follows that
+\[
+ \beta_2\Lambda\le B_0,\quad 1/\lambda\le\Gamma_0,\quad \Lambda(\beta_2-t_2)/\lambda\le A_0,\quad \Lambda L_1\ge\ell_0,\quad \Lambda(L_1-d_1)\ge\sigma_0 .
+\]
+For the third comparison cancel $\Gamma$ in the formula for $1/\lambda$. The last two use $\Lambda/u\ge1+1/c$, which also ensures $um<1$. When $m=\beta_2$, bound $\Lambda m$ and $\Lambda(m-t_2)/\lambda$ by $B_0$ and $A_0$; when $m=e_2$, use $\tfrac35B_0+1$ and $\Gamma_0$. The two maximum tests prove the second inequality of~\eqref{eq:proptests}; the first holds with equality. The remaining product conditions $ve_1<1$, $ue_2<1$ and $d_1\le L_1$ follow from the same bounds.
+
+For the five fixed rows the tests are rational substitutions; Table~\ref{tab:margins} lists the tight comparisons. For the first row, $j\le1/4$ and $(\tau+\theta)j\le1$ follows from $(3+\epsilon/2)(1+\epsilon/10)\le3+\epsilon$. Also $\tau^2\le(9/4)^2<6\le S(\tau-\theta)(1+P_{\min})$. Since $\rho\le7c/20$, $S\rho\le21/200$ and $S(c+\rho)\le81/200$; consequently $B_0<6.52$, $A_0<0.071$ and $\Gamma_0<0.069$. Meanwhile $\ell_0\ge\tfrac34\cdot\tfrac12\cdot21$ and $\sigma_0\ge\tfrac34\cdot\tfrac\epsilon9\cdot\tfrac{10}\epsilon$, using $\tfrac12-\tfrac1\tau=\epsilon/(8+2\epsilon)$. These verify all remaining tests.
+
+\begin{table}[h]
+\centering
+\caption{Rational margins of the uniform tests for the fixed rows (lower bounds for left sides, upper bounds for maxima).}\label{tab:margins}
+\begin{tabular}{rcccc}
+\toprule
+$P_{\min}$ & $\ell_0$ & $\max\{B_0+A_0,\tfrac35B_0+1+\Gamma_0\}$ & $\sigma_0$ & $\max\{A_0,\Gamma_0\}$\\
+\midrule
+4 & 6.618 & 6.147 & 0.490 & 0.100\\
+5 & 6.440 & 6.172 & 1.932 & 0.125\\
+7 & 6.262 & 6.145 & 2.385 & 0.149\\
+20 & 6.200 & 5.985 & 2.893 & 0.179\\
+150 & 5.902 & 5.859 & 2.926 & 0.202\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{From supports to the whole region}
+
+Differentiation gives $r_1'<0$, $r_2'=-w(T)r_1'$ and $w'(T)<0$, since $a(1+bp)<1$; so curve~\eqref{eq:arc} is the boundary of its convex hull. For $w(Q)\le w\le w(0)$ solve~\eqref{eq:w} for $T$ and use Proposition~\ref{prop:support}. For $w>w(0)$ add $(w-w(0))R_1\le(w-w(0))\Cb(p)$ to the support at $T=0$. The exchanged curve handles the opposite end. The supports at the two all-private endpoints meet at $(\Cb(p/(1+aQ)),\Cb(Q/(1+bp)))$, and their nonnegative combinations cover every intermediate direction. The single-user inequalities cover the axes. All these bounds are attained. Separation of compact convex sets now gives the asserted downward closed region; nonnegative weights suffice because lowering a rate is always allowed. This proves Theorem~\ref{thm:two}. At the corner $T=0$, any coefficient smaller than $w(0)$ is defeated by the achievable points at small positive $T$, since the curve leaves the corner with slope $-w(0)$ (these nearby points need only be achievable, so no certified arc of positive length is required); this proves the two-sided part of Corollary~\ref{cor:slope}.
+
+\section{The one-sided channel}\label{sec:z}
+
+Section~\ref{sec:region} normalises by $\sqrt b$; at $b=0$ we instead use the interference-free observation at receiver~2 directly. Write $v=aT$, $m=1+p+v$, $R=m/(1+v)$ and $X=m/(a+v)$. Fix $\tau>2$ with $R\ge U(\tau)$, $X\ge V(\tau)$ and $X-R\ge\tau-1$, and put $\lambda=(X-R)/(R-1)>0$.
+
+\begin{theorem}[Z entropy inequality]\label{thm:zineq}
+For every independent pair of real $n$-vectors $X_1,X_2$ of finite second moments with $\E\|X_1\|^2/n\le p$,
+\begin{equation}\label{eq:zineq}
+ \lambda I(X_1;X_1+\sqrt a\,X_2+G)+I(X_2;X_2+G)-I(X_2;\sqrt a\,X_2+G)
+ \le\lambda\,\cz\!\Bigl(\frac p{1+v}\Bigr)+\cz(T)-\cz(v).
+\end{equation}
+There is no power budget on $X_2$. Independent centred Gaussian vectors of variances $p,T$ give equality.
+\end{theorem}
+
+\begin{proof}
+Normalise $A=X_1/\sqrt m$ and $B=\sqrt{a/m}\,X_2$ with reference variances $u=p/m$ and $\bar v=v/m$. Use~\eqref{eq:W} with
+\[
+ L=\begin{pmatrix}1&1\\0&\sqrt{\tau-1}\end{pmatrix},\qquad
+ M_*=\begin{pmatrix}1&1\\1&\tau\end{pmatrix},\qquad e=R+\tau-1 .
+\]
+The first noise variance is $1/m$ and the determinant is $(1-u)(1-\bar ve)>0$ because $e\le X$ and $\bar vX<1$. The first observation is $Y_1/\sqrt m$; the second is independent of the pair (first observation, $A$) at the Gaussian reference. Conditional whitening as in~\eqref{eq:sideinfo} gives squared length $1/(1-u)+\tau-1=e$. Hence
+\[
+\begin{aligned}
+ I(X_1;Y_1)&\le \cz(p/(1+v))-D_{AB}(M_*)+D_B(e),\\
+ I(X_2;X_2+G)&=\cz(T)-D_B(X),\qquad
+ I(X_2;\sqrt a\,X_2+G)=\cz(v)-D_B(R),
+\end{aligned}
+\]
+the last two by~\eqref{eq:D} after normalisation. Apply Lemma~\ref{lem:affine} with $x=z=1$, $t=\tau$, $k=\tau/(\tau-1)$ and $S=X$. Then $k<t$, $t_0=\tau+k=U(\tau)\le R$, $t^2/(t-k)=V(\tau)\le X$ and $d=1/k=1-1/\tau=L_0$, so the $A$-terms cancel and, with $D=D_B$,
+\[
+ D_{AB}(M_*)\ge D(t_0)-k[t_0,X]_D .
+\]
+Both $[t_0,X]_D$ and $[t_0,e]_D$ are at most $[R,X]_D$, by monotonicity of convex secants in each endpoint ($t_0\le R<e\le X$). Since $\lambda(e-t_0+k)=\lambda(R-1)=X-R$, we get $\lambda[D(e)-D_{AB}(M_*)]\le D(X)-D(R)$. This gives~\eqref{eq:zineq} for finite codebooks, and then for finite second moments by Section~\ref{sec:extension}.
+\end{proof}
+
+\subsection{Eliminating the path parameter}\label{sec:elim}
+
+For fixed $T$ put $k=(a+v)/(1-a)$ and $\rho=X/R=1+1/k$. Existence of an admissible $\tau$ is equivalent to
+\begin{equation}\label{eq:elim}
+ \frac{p}{1+v}\ge1+\max\Bigl\{k,\ \sqrt{1+k}+\frac1{\sqrt{1+k}}\Bigr\}.
+\end{equation}
+Indeed the required lower bound on $R$ is the maximum of $U(\tau)$, $V(\tau)/\rho$ and $(\tau-1)/(\rho-1)$. The first and last increase on $\tau>2$; the middle decreases up to $2+\sqrt2$. Its first intersection with either increasing function is at $\min\{2\rho,\,1+\sqrt{\rho/(\rho-1)}\}$, which is at most three (use the first argument for $\rho\le3/2$, the second otherwise); hence this intersection minimises the maximum. At the two candidates the middle function equals $2+k$ and $2+\sqrt{1+k}+1/\sqrt{1+k}$ respectively, and the first candidate is smaller exactly when its value is larger, both comparisons reducing to $k^3\ge4(1+k)$. Subtracting one proves~\eqref{eq:elim}; at $T=Q$ it is~\eqref{eq:zalg}.
+
+\subsection{Capacity and the two slopes}
+
+Inequality~\eqref{eq:fano} with $b=0$ follows by extracting $h(Y_1)-h(G)$ once and applying~\eqref{eq:zineq}; this gives the support~\eqref{eq:w} with $1+\lambda=w(T)$. Each of $R(T)$, $X(T)$ and $X(T)-R(T)=(1-a)X(T)/(1+aT)$ decreases in $T$, so a test at $T_0$ proves every support with $T\le T_0$. At $T=0$ condition~\eqref{eq:elim} becomes~\eqref{eq:corner}, which is independent of $Q$. In fact, with arbitrary independent finite-second-moment interference $B_0$, \eqref{eq:zineq} at $T=0$ gives the single-user form of the sharp supporting inequality
+\begin{equation}\label{eq:cornerineq}
+ I(X_1;X_1+B_0+G)\le \cz(p)-\frac{ap}{(1-a)(1+p)}\Bigl[I(B_0;B_0+\sqrt a\,G)-I(B_0;B_0+G)\Bigr].
+\end{equation}
+If the test holds through $Q$, then $(r_1(Q),r_2(Q))$ also achieves $R_2=\Cb(Q)$, and combining its support with this individual bound covers every weight from zero to $w(Q)$; any larger weight is defeated by slightly decreasing $T$ from $Q$, by~\eqref{eq:w}. Section~\ref{sec:region} supplies the corner argument at $T=0$. This proves Theorem~\ref{thm:z} and the rest of Corollary~\ref{cor:slope}.
+
+\section{A power-independent inequality and the high-power sum face}\label{sec:sym}
+
+\begin{theorem}[symmetric entropy inequality]\label{thm:sym}
+For $0<g\le1/23$ and independent real $n$-vectors $A,B$ of finite second moments,
+\begin{equation}\label{eq:sym}
+ I(A;A/\sqrt g+B+G)+I(B;B/\sqrt g+A+G)-I(A;A+G)-I(B;B+G)\le\ln K .
+\end{equation}
+Independent centred Gaussian inputs of variance $v=(1-g)/(1+g)$ per coordinate attain equality.
+\end{theorem}
+
+No power constraint is imposed. The restriction on $g$ cannot simply be removed: with $B=0$ and Gaussian $A$ of variance tending to infinity the left side tends to $\tfrac12\ln(1/g)$, which exceeds $\ln K$ once $16g>(1+g)^4$, that is for $g>0.0874\ldots$.
+
+\begin{proof}
+Set both reference variances to $v$ and let $q=1/(1+v)=(1+g)/2$. Use~\eqref{eq:side} with $b=g$, $x=1$ (indeed $u+g(1+v)=1$), $z=\sqrt g$, $t=t_m$ as specified below, and $e=1-q+t_m$. At the reference the left side equals $2[\cz(v/(g(1+v)))-\cz(v)]=\ln K$. By~\eqref{eq:sideinfo} it suffices to show
+\begin{equation}\label{eq:symtarget}
+ D_{AB}(M_m)+D_{BA}(M_m)\ge D_A(q)+D_A(e)+D_B(q)+D_B(e).
+\end{equation}
+
+\paragraph{A finite sequence of observations.} Let $\gamma=1/23\ge g$ and $u=v$. Take the following table, with every entry after the index column divided by $10^4$, and index its rows by $i=0,\dots,m$ with $m=6$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$i$ & $y_i$ & $t_i$ & $x_i$ & $\beta_i$\\
+\midrule
+0 & 0 & 5000 & 5581 & 5000\\
+1 & 2430 & 4505 & 5707 & 5289\\
+2 & 4730 & 4001 & 6566 & 5165\\
+3 & 6395 & 3506 & 6728 & 5441\\
+4 & 8255 & 2947 & 6901 & 5861\\
+5 & 9520 & 2569 & 6901 & 5808\\
+6 & 10000 & 2410 & 10000 & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let
+\[
+ M_i=\begin{pmatrix}x_i&\sqrt g\,y_i\\\sqrt g\,y_i&t_i\end{pmatrix},\qquad
+ \pi_i=\frac{\gamma y_i^2}{t_i},\qquad L=1-\pi_m,\qquad E=\tfrac12+t_m,
+\]
+and for $i<m$
+\begin{gather*}
+ \delta_i=t_i-t_{i+1},\quad c_i=\frac{\gamma(y_{i+1}-y_i)^2}{\delta_i},\quad
+ \alpha_i=x_i+\frac{\gamma y_i^2}{\beta_i-t_i}\ (i>0),\quad \alpha_0=x_0,\\
+ l_i=x_i-c_i-\pi_{i+1},\quad r_i=x_i-\pi_i .
+\end{gather*}
+The constants $\pi_i,c_i,\alpha_i$ use the endpoint $\gamma$ even if $g$ is smaller. Exact rational arithmetic shows: $\delta_i,c_i>0$; $\beta_i>t_i$ for $i>0$; $x_{i+1}\ge x_i-c_i$; $1/2\le\alpha_i,\beta_i\le L<1$; $q<e\le E<L$; and $1/2\le l_i<r_i\le L$. Let
+\[
+ H_i=\begin{pmatrix}c_i&-\sqrt g(y_{i+1}-y_i)\\-\sqrt g(y_{i+1}-y_i)&\delta_i\end{pmatrix}.
+\]
+By the $2\times2$ determinant test, $H_i\succeq0$ and $M_i\preceq F_i=\diag(\alpha_i,\beta_i)$ (since $\gamma\ge g$). The Schur complement of the first diagonal entry of $M_i-H_i$ is at least $l_i>0$, so $M_i-H_i$ is positive definite. Each $F_i$ is admissible, hence so are $M_i$ and $M_i-H_i$. The last matrix $M_m$ is the observation~\eqref{eq:side} at $t=t_m$, admissible because $t_m>g$ and $ve<1$.
+
+First decrease from $M_i$ to $M_i-H_i=\begin{pmatrix}x_i-c_i&\sqrt g\,y_{i+1}\\\sqrt g\,y_{i+1}&t_{i+1}\end{pmatrix}$; by~\eqref{eq:mono} and~\eqref{eq:decrease} this costs at most $c_iD_A'(\alpha_i)+\delta_iD_B'(\beta_i)$. Next increase the first diagonal entry from $x_i-c_i$ to $x_{i+1}$ (an increase, since $x_{i+1}\ge x_i-c_i$), reaching $M_{i+1}$. By~\eqref{eq:schur} the gain is at least the integral of $D_A'(s-gy_{i+1}^2/t_{i+1})$ from $s=x_i-c_i$ to $x_{i+1}$, and since $gy_{i+1}^2/t_{i+1}\le\pi_{i+1}$ and $D_A'$ is nondecreasing, this is at least $D_A(x_{i+1}-\pi_{i+1})-D_A(l_i)$. Telescoping from $M_0=\diag(x_0,1/2)$ gives
+\[
+ D_{AB}(M_m)\ge D_A(L)+D_B(1/2)+\sum_{i<m}\bigl[D_A(r_i)-D_A(l_i)-c_iD_A'(\alpha_i)-\delta_iD_B'(\beta_i)\bigr].
+\]
+
+\paragraph{The scalar certificate.} Add the same inequality with $A,B$ exchanged. For either scalar function $D\in\{D_A,D_B\}$ the result contributes at least $D(E)+D(1/2)$ provided
+\begin{equation}\label{eq:measure}
+ \int_E^L D'(s)\,ds+\sum_{i<m}\int_{l_i}^{r_i}D'(s)\,ds\ \ge\ \sum_{i<m}\bigl[c_iD'(\alpha_i)+\delta_iD'(\beta_i)\bigr].
+\end{equation}
+The two positive measures in~\eqref{eq:measure} have equal mass, since $r_i-l_i=c_i+\pi_{i+1}-\pi_i$ and $\sum\delta_i=1/2-t_m$. For a cutoff $z$ let
+\[
+ W(z)=[L-\max(z,E)]_++\sum_i[r_i-\max(z,l_i)]_+-\sum_{\alpha_i\ge z}c_i-\sum_{\beta_i\ge z}\delta_i
+\]
+be the difference of their closed upper-tail masses. At the twelve charged points $\alpha_i,\beta_i$, in increasing order, the values of $10^6W$ rounded down are
+\[
+ 0,\ 4680,\ 6389,\ 3374,\ 4528,\ 4093,\ 4827,\ 4471,\ 2627,\ 3286,\ 3110,\ 1535 .
+\]
+Between consecutive charged points $W$ decreases weakly as the cutoff increases, and its left limit at a charged point is at least its closed value there; above the last charge $W$ is nonnegative. Hence $W\ge0$ everywhere, and integrating the upper tails against any nondecreasing $D'$ (of either sign) proves~\eqref{eq:measure}. Finally $1/2\le q\le e\le E$ and $q+e=1/2+E$, so $D(q)+D(e)\le D(1/2)+D(E)$ by convexity. This gives~\eqref{eq:symtarget} for finite inputs, and Section~\ref{sec:extension} extends it to finite second moments.
+\end{proof}
+
+\paragraph{Proof of Theorem~\ref{thm:sum}.} Take $A=\sqrt gX_1$, $B=\sqrt gX_2$ and the original outputs $Y_i$. Let $\Phi=I(A;Y_1)+I(B;Y_2)$. By independence
+\[
+ \Phi+I(A;A+G)+I(B;B+G)=h(Y_1)+h(Y_2)-2h(G).
+\]
+Adding this identity to~\eqref{eq:sym}, applying Gaussian maximum entropy to both outputs (each of power at most $1+(1+g)P$), dividing by two and using Fano's inequality gives~\eqref{eq:sumbound} as an upper bound, at every power.
+
+For achievability, each transmitter sends independent Gaussian public and private layers of powers $\xi$ and $q_*$. Both receivers first jointly decode the two public messages; the effective noise variance is $1+(1+g)q_*=1/g$. Each public message can have rate at most the smaller individual multiple-access limit $B_*$, and the joint limit is $T_*$. Public rates $t_1+t_2=T_*$ with $T_*-B_*\le t_1\le B_*$ are therefore feasible exactly when $2B_*\ge T_*$, which for $\xi>0$ is equivalent to $\xi\ge(1-g)/g^3$, since $(1+g^2\xi)^2-(1+g(1+g)\xi)=g\xi(g^3\xi+g-1)$. Removing both public layers leaves private rate $A_*$ for each user. Section~\ref{sec:coding} proves this decoding argument for strict rates and closure. Since
+\[
+ 2^{2(2A_*+T_*)}=\Bigl(\frac{1/g}{1+v}\Bigr)^2\bigl(1+g(1+g)\xi\bigr)=(1+(1+g)P)\,K,
+\]
+the sum bound is attained, proving Theorem~\ref{thm:sum}.
+
+At $g=1/23$ and $P=12000$ the sum capacity lies in $[8.129312793030641,\,8.129312793030642]$ bits, with segment endpoint $(4.074196,\,4.055117)$ and its reflection. At $g=1/400$ and $P=10^{10}$ the endpoints are $(11.789525,\,8.147447)$ and its exchange, and the sum is in $[19.936971924416422,\,19.936971924416423]$ bits per real use.
+
+\subsection{Unequal powers}\label{sec:unequal}
+
+\begin{proof}[Proof of Corollary~\ref{cor:unequal}]
+The argument above did not use $p=Q$ until the maximum-entropy step: the output powers are at most $1+p+gQ$ and $1+Q+gp$, which gives~\eqref{eq:unequal}. For the gap, let $p\ge Q$ without loss of generality, so $\xi_{\max}=p-q_*\ge(1-g)/g^3$ and $\xi_{\min}=Q-q_*\ge0$, and use the scheme above with public powers $\xi_{\max},\xi_{\min}$. After normalising the noise to $1/g$, receiver~1 sees the public layers with signal-to-noise ratios $g\xi_{\max}$ (own) and $g^2\xi_{\min}$ (cross), receiver~2 with $g\xi_{\min}$ and $g^2\xi_{\max}$. Put $X_1=1+g\xi_{\max}+g^2\xi_{\min}\ge X_2=1+g\xi_{\min}+g^2\xi_{\max}$. Choose public rates with sum $\tfrac12\log_2X_2$, the first at most $\Cb(g^2\xi_{\max})$ and the second at most $\Cb(g^2\xi_{\min})$; this is possible because $(1+g^2\xi_{\max})(1+g^2\xi_{\min})-X_2=g\xi_{\min}(g^3\xi_{\max}+g-1)\ge0$. These rates lie in both receivers' multiple-access regions (the individual limits $\Cb(g^2\cdot)$ are the cross limits, smaller than the direct ones, and the sum $\tfrac12\log_2X_2$ is at most both sum limits). The private rates are $A_*$ each. Since $1+p+gQ=X_1/g$, $1+Q+gp=X_2/g$ and $2^{4A_*}=K/g$, the right side of~\eqref{eq:unequal} equals $\tfrac12\log_2(K/g)+\tfrac14\log_2(X_1X_2)$ while the scheme achieves $\tfrac12\log_2(K/g)+\tfrac12\log_2X_2$. The difference is $\tfrac14\log_2(X_1/X_2)$. Finally $X_1/X_2\le(1+g\xi_{\max})/(1+g\xi_{\min})\le\xi_{\max}/\xi_{\min}$, and $X_1-X_2=g(1-g)(\xi_{\max}-\xi_{\min})$ while $X_2\ge g\xi_{\min}$, which gives the limit statement.
+\end{proof}
+
+For example, at $g=1/23$ the gap is $0.0027$ bit for powers $(12000,12100)$ and $0.168$ bit for $(12000,20000)$. Whether the outer bound~\eqref{eq:unequal} or the scheme is loose for $p\ne Q$ is not settled here.
+
+\section{How much power is needed?}\label{sec:power}
+
+\subsection{Equality for arbitrary codes}
+
+Suppose reliable codes approach~\eqref{eq:sumbound} for fixed $g,P$. Fano's inequality squeezes $\Phi$ to $S(P,g)\ln2$, and both gaps added in Section~\ref{sec:sym} must vanish, including the gap in~\eqref{eq:sym}. All limits below refer to this sequence of block lengths, and the scalar differences are those of the scaled inputs $A,B$. Call an open interval containing $q$ \emph{flat} if both derivatives tend to zero uniformly on its compact subintervals; then differences of values within the interval also tend to zero, for each scalar function.
+
+\emph{First, $(1/2,81/100)$ is flat.} The upper-tail comparison in Section~\ref{sec:sym} has nonnegative slack for each input, bounded by the gap in~\eqref{eq:sym}. By equal mass and integration by parts, this slack equals $\int_{1/2}^LW(z)D''(z)\,dz$. On every compact subinterval of $(1/2,81/100)$, $W$ is bounded below by a positive constant: the first charge is at $1/2$, all later tabulated tail values are strictly positive, $W$ only jumps down at charged points and decreases at bounded rate between them, and the final positive stretch extends past $81/100$ (exact arithmetic gives $W\ge0.0026$ at every breakpoint in $(1/2,81/100]$). Thus $\int D''\to0$ on such subintervals, and by~\eqref{eq:curv} $\int(D')^2\to0$ there. Monotonicity gives uniform convergence of $D'$ on smaller compact subintervals, bounding positive values from the right and negative ones from the left.
+
+\emph{A comparison that moves the off-diagonal entry.} Suppose $s,r$ lie in a flat interval, $0<t<r$, and
+\[
+ s+g/t+g/(r-t)<r<1 .
+\]
+Use~\eqref{eq:side} with $x=1$, $z=\sqrt g$, so $e=1-q+t$, and assume $ve<1$. Write $L_t=1-g/t$ and $M(t)=\begin{pmatrix}1&\sqrt g\\\sqrt g&t\end{pmatrix}$. We claim
+\begin{equation}\label{eq:flatcmp}
+ D_{AB}(M(t))\ge D_A(L_t)+D_B(t)+o(1).
+\end{equation}
+For $0\le y\le\sqrt g$ let $N_y=\begin{pmatrix}s+y^2/t&y\\y&t\end{pmatrix}$; its determinant is $st$, and $N_y\prec rI$ by the strict test. Represent $\partial_{N_y}$ by a symmetric $2\times2$ matrix $J_y$ under the trace pairing. By~\eqref{eq:mono}, $\diag(D'_A(r),D'_B(r))-J_y$ is positive semidefinite. Its first diagonal entry is at most $D'_A(r)-D'_A(s)=o(1)$ by~\eqref{eq:schur}; its second is bounded uniformly by~\eqref{eq:deriv}, since the Fisher term is nonnegative, explicitly by $D'_B(r)+1/(2t)+g/(2st^2)$. The determinant inequality forces the off-diagonal entry of $J_y$ to be $o(1)$ uniformly in $y$, and the first diagonal entry also tends uniformly to zero. Hence the derivative of $D_{AB}(N_y)$, which is $2y(J_y)_{11}/t+2(J_y)_{12}$, is uniformly $o(1)$. Starting at the diagonal and finally increasing the first entry to one using~\eqref{eq:schur} proves~\eqref{eq:flatcmp}; the last segment is admissible by order below $M(t)$.
+
+The gap in~\eqref{eq:sym} does not depend on the choice of side information. Thus~\eqref{eq:sideinfo} and~\eqref{eq:flatcmp} in both orders give
+\[
+ \sum_{D\in\{D_A,D_B\}}\bigl[D(L_t)-D(e)+D(t)-D(q)\bigr]\le o(1),
+\]
+each term counted once per input. The following steps enlarge the flat interval.
+\begin{enumerate}
+\item Take $s=51/100$ and $r=4/5$. Both $t=1/5$ and $t=2/5$ satisfy the strict test, with margins $1/6900$ and $167/2300$ at $g=1/23$. Both have $L_t>e>q$ since $t+g/t<q$. By convexity each difference $D(t)-D(q)$ and $D(L_t)-D(e)$ is at least $-o(1)$, using $D'(q)\to0$; so each tends to zero. Nondecreasing derivatives then tend uniformly to zero on compact subsets between $t$ and $q$ and between $q$ and $L_t$ (for the latter use the secant on $[e,L_t]$ to bound the derivative at $e$, then secants to $L_t$ for points above $e$). This gives flatness on $(1/5,R_*)$ with $R_*=1-5g/2$.
+\item Put $\beta_g=g/(1-5g)$. For $\beta_g\le t\le1/5$, $t+g/t+g/(R_*-t)<R_*$. The left side is convex in $t$; at $t=1/5$ it suffices to test $g=1/23$, and at $t=\beta_g$ the test reduces to $1/(1-5g)+1/(R_*-\beta_g)<5/2$, true at $g=1/23$ and monotone on the gain range.
+\item Let $b_*$ be the infimum of left endpoints of flat intervals with right endpoint $R_*$; every compact subset of $(b_*,R_*)$ lies in one such interval. If $b_*>\beta_g$, the strict inequality at $t=b_*$ lets us choose $t$ slightly below $b_*$, $s$ slightly above it and $r$ slightly below $R_*$ in~\eqref{eq:flatcmp}, with $s,r$ in a common flat interval. Then $L_t>s$, $L_t\le1-5g<R_*$ and $q<e<R_*$, so $D(L_t)-D(e)\to0$ and $D(t)-D(q)\to0$ by the same lower tangent at $q$. This extends flatness below $b_*$, a contradiction.
+\end{enumerate}
+Consequently $D(z)-D(q)\to0$ for every $\beta_g<z<q$.
+
+If $P<q_*$, the power of each scaled input is at most $gP<v$; Gaussian maximum entropy gives $D(s)\ge-\tfrac12\ln(1+(gP-v)s)$, hence $D'(0+)\ge(v-gP)/2>0$, contradicting flatness by monotonicity. At $P=q_*$ the all-private Gaussian pair gives equality directly.
+
+Suppose $\xi=P-q_*>0$. For $\beta_g<z<q$ the maximum-entropy bound gives $-D(z)\le\cz(g\xi z)$ for either scalar difference, and flatness gives $-D_A(q)-D_B(q)\le\ln(1+g\xi z)+o(1)$. On the other hand $\Phi\to S(P,g)\ln2$ and the sum of the output entropy increases tends to $\ln(1+(1+g)P)$ by saturation; with~\eqref{eq:sideinfo} and the identity of Section~\ref{sec:sym} this gives $-D_A(q)-D_B(q)\to\tfrac12\ln(1+g(1+g)\xi)$, using $1+(1+g)q_*=1/g$. Exponentiating and letting $z\downarrow\beta_g$ yields $1+g(1+g)\xi\le(1+g\xi\beta_g)^2$, and since $\xi>0$, $\xi\ge(1+g-2\beta_g)/(g\beta_g^2)$, which is~\eqref{eq:necessary}.
+
+For the individual bounds: each output entropy saturates its own upper bound, and both individual Fano gaps vanish because their sum does. The first rate in nats is therefore $\cz((1+g)P)-\cz(v)+D_B(q)+o(1)$, which by the last limit equals $A_*\ln2-D_A(q)+o(1)$. Apply $-D_A(q)\le\cz(g\xi z)+o(1)$ and let $z\downarrow\beta_g$; exchange the users for the other rate. Subtracting $A_*+B_*$ and using $(1+g\xi\beta_g)/(1+g^2\xi)\le\beta_g/g$ gives the extension bound of Theorem~\ref{thm:power}. The squeeze $g^3P_{\rm hit}(g)\to1$ follows from~\eqref{eq:necessary} and $P_0$, both of which are $g^{-3}(1+O(g))$; see Figure~\ref{fig:threshold}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.68\textwidth]{fig_threshold.pdf}
+\caption{Powers at which the symmetric sum bound~\eqref{eq:sumbound} can first be attained, scaled by $g^3$. Above the blue curve ($P\ge P_0$) it is attained (Theorem~\ref{thm:sum}); below the orange curve~\eqref{eq:necessary} it is not, apart from the isolated power $q_*$ (Theorem~\ref{thm:power}). The shaded band is undecided for arbitrary codes; within Gaussian HK coding the bound is attained only above the blue curve. At $g=1/23$ the band is $6969\le P<11659$.}
+\label{fig:threshold}
+\end{figure}
+
+\subsection{The exact equality set within Gaussian Han--Kobayashi coding}\label{sec:hk}
+
+We give the closure argument because a sequence of schedules may use unbounded instantaneous powers. In each schedule state use total powers $p_1,p_2$ and private powers $u_1,u_2$ between zero and the totals. Write
+\[
+ x=(1+gu_1)^{-1},\qquad y=(1+gu_2)^{-1},\qquad
+ \mathcal A=y+x(1-y)/g,\qquad \mathcal B=x+y(1-x)/g .
+\]
+In the compact Gaussian HK constraints~\cite[(1a)--(1g)]{NairNg2019} the three sum-rate rows have right sides equal to expectations of one half the base-two logarithm of
+\begin{equation}\label{eq:hkrows}
+ (1+p_1+gp_2)\mathcal A,\qquad (1+p_2+gp_1)\mathcal B,\qquad
+ \frac{(1+u_1+gp_2)(1+u_2+gp_1)}{(1+gu_2)(1+gu_1)} .
+\end{equation}
+The first row combines the full first output with the second private rate, the second reverses the order, and the last uses each private message and the opposite public message. Independent centred Gaussian layers with these powers give the factors as conditional variance ratios. The schedule averages each row separately before the rows are compared. Only upper bounds on this region are used.
+
+Following the product calculation in the public note of 3 December 2026~\cite[\S3]{MergenNotes}, put $s=x+y$ and $\omega=xy$. Then
+\[
+ g^2\mathcal A\mathcal B=gs^2-(1+g)s\omega+\omega^2+(1-g)^2\omega .
+\]
+At fixed $s$ this is strictly convex in $\omega\in[\max(0,s-1),s^2/4]$. On a square edge with $x=0$ the product is $y^2/g$; on $x=1$ it is $y+(1-y)/g$; symmetry gives the other edges, so the lower endpoint yields at most $1/g$. At the upper endpoint it is $[x+x(1-x)/g]^2$, maximised uniquely at $x=y=(1+g)/2$ with value $K^2$. For $g\le1/23$, $16g<(1+g)^4$, so $K^2>1/g$, and the maximiser on the closed square is unique.
+
+Averaging the first two rate bounds in~\eqref{eq:hkrows}, Jensen's inequality for each full output and the product estimate give~\eqref{eq:sumbound}. For a sequence approaching equality, the expected gap of $\ln(\mathcal A\mathcal B)$ from $\ln K^2$ tends to zero; compactness and uniqueness imply that the transformed private powers converge in probability to the maximiser, so $u_i\to q_*$ in probability. For each full-output factor $Z_i=1+p_i+gp_{3-i}$ let $\mu=1+(1+g)P$. Since $\E Z_i\le\mu$, the expectation of the nonnegative tangent gap $\ln\mu+(Z_i-\mu)/\mu-\ln Z_i$ is at most $\ln\mu-\E\ln Z_i\to0$; this gap vanishes only at $\mu$ and grows at infinity, so $Z_i\to\mu$ in probability, and inverting the two equations gives $p_i\to P$ in probability. In particular $P\ge q_*$. The logarithm of the last factor in~\eqref{eq:hkrows} is nonnegative and at most $2\ln(1+p_1+p_2)$, a uniformly integrable family (bounded mean of $p_1+p_2$ and sublinear growth of the logarithm), so the last row converges to its value at the limiting powers. That value permits~\eqref{eq:sumbound} only if
+\[
+ (1+q_*+gP)^2-\frac{1+(1+g)P}{g}=g^2(P-q_*)(P-P_0)\ge0 .
+\]
+This proves the asserted necessity within Gaussian HK coding; the constructions of Section~\ref{sec:sym} and at $P=q_*$ prove sufficiency. This completes Theorem~\ref{thm:power}.
+
+\section{Where the method stops}\label{sec:scope}
+
+On the whole of Table~\ref{tab:rows}, $a,b\le1/35$ and $aQ,bp\le1/5$, so $\sqrt a(1+bp)+\sqrt b(1+aQ)\le2\cdot\tfrac65/\sqrt{35}<1$: the all-private point attains the known noisy-interference sum capacity, as does the all-private endpoint of every weak Z channel. For strong gains ($a,b\ge1$) the classical intersection of the two multiple-access regions applies instead, and the six-row theorem is not extrapolated there.
+
+\paragraph{The two-curve formula is not general.} At $a=b=1/2$ and $P=8$ the largest sum along either curve~\eqref{eq:arc} is $\Cb(12)$, its value being $\Cb(12)+\Cb(T/5)-\Cb(T/2)$. Equal time division with a centred normal of variance $16$ in each active half gives $\Cb(16)>\Cb(12)$. So the parameter restrictions matter: the two-curve formula cannot describe all weak channels.
+
+\begin{remark}[a limit of the finite comparison]
+Consider a path of the form used in Section~\ref{sec:sym}, at the actual gain, with $t_i$ strictly decreasing, $y_i$ strictly increasing from $0$ to $1$, $x_m=1$ and both charges at each step positive. The last positive interval ends at $L=1-g/t_m$ and the conditional term ends at $e=1-q+t_m$. For $7-4\sqrt3\le g<1$ we have $q\le2\sqrt g\le t_m+g/t_m$, hence $L\le e$. Before any convex replacement of $q,e$, the signed integral consists of positive intervals from zero to $L$ and $t_0$, negative intervals to $q$ and $e$, the positive intervals $[l_i,r_i]$, and the derivative point masses. At the greatest charged point the closed upper tail is then negative: the interval to $L$ is covered by that to $e$, every $r_i\le x_i\le\alpha_i$, $t_0\le\beta_0$, and the greatest atom has positive mass. Such finite-step comparisons therefore cannot reach $g\ge7-4\sqrt3\approx0.072$. This is an obstruction for the method only; it gives no counterexample to~\eqref{eq:sym}, which in any case fails for $g>0.0874\ldots$ by the example after Theorem~\ref{thm:sym}. Whether~\eqref{eq:sym} holds for $1/23<g\le0.0874\ldots$ is open.
+\end{remark}
+
+\section{Computations and checks}\label{sec:checks}
+
+The accompanying package contains the following, all deterministic.
+\begin{itemize}
+\item \texttt{code/gic\_checks.py} (independent exact checks written for this release): every hypothesis of Proposition~\ref{prop:support}, with the parameter choices of Table~\ref{tab:rows2}, at 30{,}390 rational (channel, split, orientation) points across the six rows, including row~1 at its own $\epsilon$; the uniform scalar tests for the five fixed rows and for 2{,}000 rational values of $\epsilon$ in row~1; the equivalence~\eqref{eq:zalg} against a direct search over $\tau$ at 3{,}000 points within $2\%$ of the threshold; all conditions of the six-step table, equal mass, the twelve tail values and positivity of $W$ on $(1/2,0.81]$; the symbolic identities of Theorems~\ref{thm:sum} and~\ref{thm:power} and Corollary~\ref{cor:unequal}; and every worked number in the text.
+\item \texttt{code/original/} (rational certificates from the development of the paper): \texttt{constants.py} and \texttt{high\_certificate.py} verify the fixed comparisons and the Section~\ref{sec:sym} tail test in exact fractions; \texttt{threshold.py} encloses the Z example splits; \texttt{benchmarks.py} checks 1{,}027 reference channels (strong, mixed and weak, including the Etkin--Tse--Wang comparison converted to real units); \texttt{region.py} checks 19{,}950 boundary samples on 483 channels against all achievability subset tests; \texttt{segment.py} checks 78 endpoints of the sum face on 39 high-power channels against all decoded-subset tests; \texttt{audit\_grid.py} and \texttt{audit\_region.py} re-evaluate these in 70-digit decimal arithmetic as transcription checks. Acceptance decisions use exact fractions with outward-rounded logarithm intervals.
+\item \texttt{code/figures.py} draws Figures~\ref{fig:regions} and~\ref{fig:threshold}.
+\end{itemize}
+Separately, and not shipped, numerical searches for counterexamples were run during review: scalar non-Gaussian inputs (lattice, smoothed-lattice and Gaussian-mixture laws with up to ten components) against inequalities~\eqref{eq:single}, \eqref{eq:zineq}, \eqref{eq:cornerineq} and~\eqref{eq:sym} near the edges of their parameter sets, and two-state Gaussian power control against the supports. None found a violation beyond quadrature error. As a calibration, two-state power control does violate~\eqref{eq:cornerineq} well below the threshold~\eqref{eq:corner} (for $a=0.9$, below $p\approx3.5$ against the threshold $10$). Such scalar searches cannot probe general block codes; they are evidence, not proof. The proofs are not formalised in a proof assistant.
+
+\section{Summary in plain language}\label{sec:summary}
+
+Two radio links that share a band interfere. How fast both can send reliably has been an open mathematical question since the 1970s, except in special cases. This paper settles three further cases exactly, for the idealised real-valued Gaussian model.
+\begin{itemize}
+\item When each link's interference is weak (between $1/20$ and $1/5$ of the noise, depending on the signal strengths), the complete set of achievable rate pairs is now known. The best strategy is for one link to send privately and the other to split its signal into a part that both receivers decode and a part only its own receiver decodes. The practical gain over simpler strategies is small (hundredths of a bit), but the answer is now exact.
+\item When only one link is interfered with (a Z channel), the complete answer is known on a much wider set, including cases where the interference is far stronger than the noise, provided the interfered link is strong enough. In particular the trade-off at the point where the interfered link runs at full speed is now known exactly; earlier work only bounded it.
+\item For two identical links with a weak cross gain at high power, the maximum total rate is known exactly, together with good estimates of how much power is needed before the formula applies.
+\end{itemize}
+The method is a new way of comparing what a receiver sees jointly with what it would see of each signal separately, keeping track of how far each signal is from a Gaussian one. The main limitations: every result needs explicit, sufficient (not necessary) conditions; the general weak-interference problem remains open; the method provably cannot be pushed past certain gains; and the results have not yet been checked by independent specialists.
+
+\section*{Availability, licence and AI-assistance statement}
+All code and data needed to reproduce the computations are in the accompanying package (\texttt{code/replay.sh}). The text is released under CC0-1.0; the code under the MIT licence. The mathematics, code and text were produced with substantial AI assistance, under human direction, and checked internally as described in Section~\ref{sec:checks}. No external peer review has taken place, and no formal (proof-assistant) verification of the analytic arguments is claimed.
+
+\begin{thebibliography}{99}\small
+\bibitem{AnnapureddyVeeravalli2009} V.~S. Annapureddy and V.~V. Veeravalli. Gaussian interference networks: sum capacity in the low-interference regime and new outer bounds on the capacity region. \emph{IEEE Trans. Inf. Theory} 55(7):3032--3050, 2009. \href{https://doi.org/10.1109/TIT.2009.2021380}{doi:10.1109/TIT.2009.2021380}.
+\bibitem{BeigiLiuNairYazdanpanah2016} S.~Beigi, S.~Liu, C.~Nair and M.~Yazdanpanah. Some results on the scalar Gaussian interference channel. \emph{Proc. IEEE ISIT}, 2199--2203, 2016. \href{https://doi.org/10.1109/ISIT.2016.7541689}{doi:10.1109/ISIT.2016.7541689}.
+\bibitem{Costa1985IC} M.~H.~M. Costa. On the Gaussian interference channel. \emph{IEEE Trans. Inf. Theory} 31(5):607--615, 1985. \href{https://doi.org/10.1109/TIT.1985.1057085}{doi:10.1109/TIT.1985.1057085}.
+\bibitem{Costa2011Noisebergs} M.~H.~M. Costa. Noisebergs in Z Gaussian interference channels. \emph{Information Theory and Applications Workshop (ITA)}, 2011. \href{https://doi.org/10.1109/ITA.2011.5743565}{doi:10.1109/ITA.2011.5743565}.
+\bibitem{CostaGohariNairNg2023} M.~H.~M. Costa, A.~Gohari, C.~Nair and D.~Ng. A proof of the noiseberg conjecture for the Gaussian Z-interference channel. \emph{Proc. IEEE ISIT}, 1824--1829, 2023. \href{https://doi.org/10.1109/ISIT54713.2023.10206730}{doi:10.1109/ISIT54713.2023.10206730}.
+\bibitem{CostaNair2016} M.~H.~M. Costa and C.~Nair. Gaussian Z-interference channel: around the corner. \emph{Information Theory and Applications Workshop (ITA)}, 2016. \href{https://doi.org/10.1109/ITA.2016.7888136}{doi:10.1109/ITA.2016.7888136}.
+\bibitem{CostaNairNg2017} M.~H.~M. Costa, C.~Nair and D.~Ng. On the Gaussian Z-interference channel. \emph{Information Theory and Applications Workshop (ITA)}, 2017. \href{https://doi.org/10.1109/ITA.2017.8023447}{doi:10.1109/ITA.2017.8023447}.
+\bibitem{CostaNairNg2024} M.~H.~M. Costa, C.~Nair and D.~Ng. Critical points in the noiseberg achievable region of the Gaussian Z-interference channel. \emph{Entropy} 26(11):898, 2024. \href{https://doi.org/10.3390/e26110898}{doi:10.3390/e26110898}.
+\bibitem{DytsoTuninettiDevroye2016} A.~Dytso, D.~Tuninetti and N.~Devroye. Interference as noise: friend or foe? \emph{IEEE Trans. Inf. Theory} 62(6):3561--3596, 2016. \href{https://doi.org/10.1109/TIT.2016.2553098}{doi:10.1109/TIT.2016.2553098}.
+\bibitem{EtkinTseWang2008} R.~H. Etkin, D.~N.~C. Tse and H.~Wang. Gaussian interference channel capacity to within one bit. \emph{IEEE Trans. Inf. Theory} 54(12):5534--5562, 2008. \href{https://doi.org/10.1109/TIT.2008.2006447}{doi:10.1109/TIT.2008.2006447}.
+\bibitem{GohariNair2022} A.~Gohari and C.~Nair. Outer bounds for multiuser settings: the auxiliary receiver approach. \emph{IEEE Trans. Inf. Theory} 68(2):701--736, 2022. \href{https://doi.org/10.1109/TIT.2021.3128136}{doi:10.1109/TIT.2021.3128136}.
+\bibitem{GohariNairNg2021} A.~Gohari, C.~Nair and D.~Ng. An information inequality motivated by the Gaussian Z-interference channel. \emph{Proc. IEEE ISIT}, 2744--2749, 2021. \href{https://doi.org/10.1109/ISIT45174.2021.9518133}{doi:10.1109/ISIT45174.2021.9518133}.
+\bibitem{GohariNairZhao2026ITA} A.~Gohari, C.~Nair and J.~Zhao. A new outer bound for the discrete memoryless two-user interference channel. \emph{Information Theory and Applications Workshop (ITA)}, 2026. Author version: \url{https://chandra.ie.cuhk.edu.hk/pub/papers/IC/INT-OB-ITA-26.pdf}.
+\bibitem{HanKobayashi1981} T.~S. Han and K.~Kobayashi. A new achievable rate region for the interference channel. \emph{IEEE Trans. Inf. Theory} 27(1):49--60, 1981. \href{https://doi.org/10.1109/TIT.1981.1056307}{doi:10.1109/TIT.1981.1056307}.
+\bibitem{Khandani2020} A.~K. Khandani. Capacity region of two-users weak Gaussian interference channel. arXiv:2011.12981, 2020. \href{https://doi.org/10.48550/arXiv.2011.12981}{doi:10.48550/arXiv.2011.12981}.
+\bibitem{Khandani2025} A.~K. Khandani. On the optimality of Gaussian code-books for signaling over a two-users weak Gaussian interference channel. arXiv:2501.14941 (version~14 consulted), 2025. \href{https://doi.org/10.48550/arXiv.2501.14941}{doi:10.48550/arXiv.2501.14941}.
+\bibitem{Kramer2004} G.~Kramer. Outer bounds on the capacity of Gaussian interference channels. \emph{IEEE Trans. Inf. Theory} 50(3):581--586, 2004. \href{https://doi.org/10.1109/TIT.2004.825249}{doi:10.1109/TIT.2004.825249}.
+\bibitem{Liu2016Thesis} S.~Liu. \emph{Genie-based outer bounds for interference channels}. PhD thesis, The Chinese University of Hong Kong, 2016.
+\bibitem{Liu2022} J.~Liu. Stability of the Gaussian stationary point in the Han--Kobayashi region for Z-interference channels. arXiv:2209.00163, 2022. \href{https://doi.org/10.48550/arXiv.2209.00163}{doi:10.48550/arXiv.2209.00163}.
+\bibitem{MehannaMarcosJindal2010} O.~Mehanna, J.~Marcos and N.~Jindal. On achievable rates of the two-user symmetric Gaussian interference channel. \emph{Proc. 48th Allerton Conference}, 1273--1279, 2010. \href{https://doi.org/10.1109/ALLERTON.2010.5707060}{doi:10.1109/ALLERTON.2010.5707060}.
+\bibitem{MergenNotes} G.~Mergen. \emph{Agentic Information Theory} (public research notes on GitHub), directory \texttt{attempts/gaussian-interference-channel/}, notes dated 3, 6 and 8 December 2026, consulted 12 December 2026. \url{https://github.com/gokhanmergen/agentic-information-theory}. Research notes, not peer reviewed.
+\bibitem{MotahariKhandani2009} A.~S. Motahari and A.~K. Khandani. Capacity bounds for the Gaussian interference channel. \emph{IEEE Trans. Inf. Theory} 55(2):620--643, 2009. \href{https://doi.org/10.1109/TIT.2008.2009807}{doi:10.1109/TIT.2008.2009807}.
+\bibitem{NairNg2019} C.~Nair and D.~Ng. Invariance of the Han--Kobayashi region with respect to temporally-correlated Gaussian inputs. \emph{IEEE Trans. Inf. Theory} 65(3):1372--1374, 2019. \href{https://doi.org/10.1109/TIT.2018.2837914}{doi:10.1109/TIT.2018.2837914}.
+\bibitem{NairXiaYazdanpanah2015} C.~Nair, L.~Xia and M.~Yazdanpanah. Sub-optimality of Han--Kobayashi achievable region for interference channels. \emph{Proc. IEEE ISIT}, 2416--2420, 2015. \href{https://doi.org/10.1109/ISIT.2015.7282889}{doi:10.1109/ISIT.2015.7282889}.
+\bibitem{NairZhao2025} C.~Nair and J.~Zhao. Proof of a conjecture on the Gaussian signaling region for the Gaussian Z-interference channel. \emph{Proc. IEEE ISIT}, 2025. \href{https://doi.org/10.1109/ISIT63088.2025.11195382}{doi:10.1109/ISIT63088.2025.11195382}.
+\bibitem{NairZhao2026} C.~Nair and J.~Zhao. On the local optimality of Gaussian distributions for the Han--Kobayashi inner bound for the Gaussian Z-interference channel. \emph{Proc. IEEE ISIT}, 2026. \href{https://doi.org/10.1109/ISIT62367.2026.11653979}{doi:10.1109/ISIT62367.2026.11653979}.
+\bibitem{Nam2017} J.~Nam. On the high-SNR capacity of the Gaussian interference channel and new capacity bounds. \emph{IEEE Trans. Inf. Theory} 63(8):5266--5285, 2017. \href{https://doi.org/10.1109/TIT.2017.2696964}{doi:10.1109/TIT.2017.2696964}.
+\bibitem{Ng2021Thesis} W.~H. (D.) Ng. \emph{On Gaussian extremizers for the capacity region of the Gaussian interference channel}. PhD thesis, The Chinese University of Hong Kong, 2021.
+\bibitem{PolyanskiyWu2016} Y.~Polyanskiy and Y.~Wu. Wasserstein continuity of entropy and outer bounds for interference channels. \emph{IEEE Trans. Inf. Theory} 62(7):3992--4002, 2016. \href{https://doi.org/10.1109/TIT.2016.2562630}{doi:10.1109/TIT.2016.2562630}.
+\bibitem{Sato1981} H.~Sato. The capacity of the Gaussian interference channel under strong interference. \emph{IEEE Trans. Inf. Theory} 27(6):786--788, 1981. \href{https://doi.org/10.1109/TIT.1981.1056416}{doi:10.1109/TIT.1981.1056416}.
+\bibitem{ShangKramerChen2009} X.~Shang, G.~Kramer and B.~Chen. A new outer bound and the noisy-interference sum-rate capacity for Gaussian interference channels. \emph{IEEE Trans. Inf. Theory} 55(2):689--699, 2009. \href{https://doi.org/10.1109/TIT.2008.2009793}{doi:10.1109/TIT.2008.2009793}.
+\bibitem{VaeziPoor2015} M.~Vaezi and H.~V. Poor. The capacity region of the one-sided Gaussian interference channel. arXiv:1509.02200 (withdrawn), 2015. \href{https://doi.org/10.48550/arXiv.1509.02200}{doi:10.48550/arXiv.1509.02200}.
+\end{thebibliography}
+\end{document}

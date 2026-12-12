@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "Capacity of real Gaussian interference channels at low interference, an exact Z-channel corner slope, and a high-power symmetric sum capacity"
+abstract: "Unrefereed research candidate. Two transmitter–receiver pairs that share a frequency band form an interference channel: each receiver hears its own transmitter plus a weakened copy of the other. For the Gaussian version the capacity region, the set of rate pairs that can be sent reliably, has been open for more than forty years outside a few special regimes. This paper determines exact parts of it for the real two-user channel with unit noise and weak cross-links, by proving matching converses for every block code on explicit parameter sets. The achievable rates themselves are known Gaussian Han–Kobayashi rates. (1) Theorem 1: the whole capacity region on six explicit parameter rows in which the received interference c = max(aQ, bp) is a small fraction of the noise: c ≤ 1/20 when both direct signal-to-noise ratios are at least 3 + 10c, rising to c ≤ 1/5 when both are at least 150. The boundary is formed by two Gaussian superposition curves in which only one user splits its message. (2) Theorem 2: the capacity region of the one-sided (Z) channel on an explicit set where the received interference can be large provided the interfered user is correspondingly strong; this proves a restricted case of Conjecture 1 of Nair and Zhao (ISIT 2026). Corollary 3: the exact slope of the boundary at Costa's corner point, w(0) = 1 + (1 − a)(1 + p)/(ap), for every interferer power whenever p ≥ max{1/(1 − a), 1 + √(1 − a) + 1/√(1 − a)}. (3) Theorem 4: for the symmetric channel with cross gain 0 < g ≤ 1/23, a sum-rate upper bound C((1 + g)P) + ½ log2((1 + g)²/(4g)) valid at every power, attained exactly once P ≥ P0 = (1 − g³)/(g³(1 + g)). Theorem 5: a necessary power bound for attainment that agrees with P0 to leading order as g → 0, and the exact attainment set within Gaussian Han–Kobayashi coding. (4) Corollary 6: the sum bound for unequal powers, within an explicit gap. Scope: All results are sufficient conditions on explicit parameter sets; none of the conditions is claimed to be necessary. Not claimed: the general weak-interference capacity region, Gaussian optimality in general, the full Nair–Zhao conjecture, the exact set of powers between the necessary bound and P0 at which the sum bound is attained, and any statement about the complex-valued channel. The practical gain over time sharing is small (at most about 0.06 bit on the last row of Theorem 1); the interest is that the boundary is now known exactly. Assurance: AI-assisted; internally checked; not peer reviewed; not formalised in a proof assistant. The proofs were re-derived step by step in internal AI-assisted review, and several analytic regularity steps (limits and smoothing arguments) are written in compressed form. Finite rational certificates were recomputed independently in exact arithmetic, and numerical counterexample searches (evidence only, not shipped) found no violation. At release the frozen package was replayed once from a fresh extraction: every regenerated data file, log and figure was byte-identical to the shipped copy, the independent checker passed with Python assertions disabled, and deliberately altered copies of a parameter row and of a certificate table were rejected."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-12"
+doi: "10.5281/zenodo.25135672"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25135672"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.25135671"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/gaussian-interference-channel-capacity-low-interference"
+url: "https://evidencepress.org/releases/gaussian-interference-channel-capacity-low-interference/"
+license:
+  - CC0-1.0
+  - MIT
+keywords:
+  - "Gaussian interference channel"
+  - "capacity region"
+  - "Han–Kobayashi"
+  - "Z channel"
+  - "Costa corner point"
+  - "sum capacity"
+  - "entropy power"
+  - "Fisher information"
+  - "information theory"
+preferred-citation:
+  type: article
+  title: "Capacity of real Gaussian interference channels at low interference, an exact Z-channel corner slope, and a high-power symmetric sum capacity"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.25135672"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed"

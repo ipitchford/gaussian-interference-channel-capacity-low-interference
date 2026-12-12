@@ -1,0 +1,3 @@
+Python 3.12.11 standard library only, deterministic, no seed
+PASS. Decimal cross-check at precision 70 on 467 rows and 28832 intervals.
+Numerical transcription check only, comparison tolerance 1e-52.

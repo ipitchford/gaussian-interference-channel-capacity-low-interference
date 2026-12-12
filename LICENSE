@@ -1,0 +1,8 @@
+Licensing of this package
+
+Text (manuscript.tex, manuscript.pdf, README.md, AI_INDEX.md): CC0-1.0 Universal
+Public Domain Dedication. To the extent possible under law, the author (Anonymous)
+has waived all copyright and related or neighbouring rights to these works.
+Full text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Code (code/) and generated data (data/, logs/, figures/): MIT licence, see LICENSE-MIT.

@@ -1,0 +1,12 @@
+Python 3.12.11 standard library only, deterministic, no seed
+Grid points 1027
+base 5455
+merged 76
+mixed 480
+noisy_equality 1
+noisy_no 944
+noisy_strict 82
+strong 144
+vertices 5531
+weak 403
+PASS. All decisions exact. Intervals have width <= 2e-15 bits per real use.
